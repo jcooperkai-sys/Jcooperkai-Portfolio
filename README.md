@@ -1,7 +1,7 @@
 # jcooperkai.com
 
-Personal site of Cooper E. (`jcooperkai`): company, projects, private projects, gallery and a live
-GitHub activity chart. Black page, faint star field, ruled grid with bracketed section labels.
+Personal site of Cooper Eckert (`jcooperkai`). A plain white page with black text: a short intro, an
+empty projects page, an empty blog, and contact links.
 
 ## Local preview
 
@@ -32,16 +32,16 @@ After editing `app/resume/page.tsx`, regenerate the PDF with the dev server runn
 
 ## Site structure
 
-- `app/page.tsx`: the page and all of its content
-- `app/activity.tsx`: the GitHub activity chart (loads `/api/github`, refreshes every five minutes)
-- `app/gallery.tsx`: gallery bundles (one sideways strip per project) and the image and video viewer
-- `app/ask.tsx`: the Ask AI panel with copyable prompts
+- `app/site.tsx`: the shared header (JC logo, Blog, Projects, Contact, GitHub, X, photography link) and footer
+- `app/page.tsx`: the landing page text
+- `app/projects/page.tsx`: projects (empty for now)
+- `app/blog/page.tsx`: the blog (empty for now)
 - `app/resume/`, `app/privacy/`, `app/security-policy/`: the resume and policy pages (the policy pages render `public/*.txt`)
-- `app/logo.tsx`: the JC logo as inline SVG, used for the load animation
-- `app/globals.css`, `app/stars.css`: styles and the star field
+- `app/logo.tsx`: the JC logo as inline SVG
+- `app/globals.css`: all styles
 - `worker/index.ts`: Cloudflare Worker entry, response headers, read-back routes
-- `worker/github.ts`: reads the public GitHub contribution calendar for `/api/github`
-- `public/assets/`: logo, favicons, share image, project logos, gallery images
+- `worker/github.ts`: `/api/github`, the public GitHub contribution calendar (no longer shown on the site)
+- `public/assets/`: logo, favicons, share image, and media from earlier versions of the site
 - `SECURITY.md`: threat model, enforced boundaries and hosting-account checklist
 
 ## Shipping

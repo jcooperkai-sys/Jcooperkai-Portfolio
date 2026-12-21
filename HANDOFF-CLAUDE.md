@@ -5,20 +5,21 @@ The current site is described in `README.md`; security boundaries are in `SECURI
 
 ## Owner facts
 
-- Name: Cooper E.
+- Name: Cooper Eckert
 - Handle: `jcooperkai`
 - Location shown on the site: Florida, USA
 - Email: `jcooperkai@gmail.com`
 - X: `https://x.com/jcooperkai`
 - GitHub: `https://github.com/jcooperkai-sys`
 
-## Design decisions to keep
+## Design decisions to keep (redesign of 2026-12-21)
 
-- Pure black background with a faint black-and-white star field. No color in the interface.
-- Full-width desktop layout inside a ruled grid, section labels in corner brackets.
-- The JC logo reveals top to bottom on load. The top-left of the header is the name only, no logo.
+- White background, black text, one link blue (`#0000ee`) used only for inline links such as Hyperlapse.
+- The black JC logo sits top left and links home. The favicon is the inverse: black JC on a white tile.
+- Header order: Blog, Projects, Contact, then GitHub, X and a camera icon that links to photos.jcooperkai.com.
+- No projects on the landing page. `/projects` is empty ("Nothing here yet.") at Cooper's request, 2026-12-21.
 - System fonts only, so nothing blocks first paint. No third-party requests from the browser.
-- Motion is CSS only and is switched off for visitors who ask for reduced motion.
+- No animation and no client-side JavaScript components.
 
 ## Rules that still apply
 

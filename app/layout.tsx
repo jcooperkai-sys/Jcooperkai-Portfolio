@@ -1,37 +1,36 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import "./stars.css";
 
 const DESCRIPTION =
-  "jcooperkai is Cooper Eckert, an agentic engineer in Florida, USA. Head of Product & Engineering at Hyperlapse. Projects, skills, resume and live GitHub activity.";
+  "Cooper Eckert (jcooperkai) is a software engineer at Hyperlapse in Florida, USA. This site lists his projects and how to reach him.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://jcooperkai.com"),
-  title: "jcooperkai, Agentic Engineer",
+  title: "Cooper Eckert",
   description: DESCRIPTION,
-  applicationName: "jcooperkai",
-  authors: [{ name: "jcooperkai", url: "https://jcooperkai.com/" }],
+  applicationName: "Cooper Eckert",
+  authors: [{ name: "Cooper Eckert", url: "https://jcooperkai.com/" }],
   alternates: { canonical: "/" },
   icons: {
     icon: [
-      { url: "/favicon.ico?v=2", sizes: "any" },
+      { url: "/favicon.ico?v=3", sizes: "any" },
       { url: "/assets/icon.svg", type: "image/svg+xml" },
-      { url: "/assets/favicon-48.png?v=2", sizes: "48x48", type: "image/png" },
-      { url: "/assets/favicon-96.png?v=2", sizes: "96x96", type: "image/png" },
+      { url: "/assets/favicon-48.png?v=3", sizes: "48x48", type: "image/png" },
+      { url: "/assets/favicon-96.png?v=3", sizes: "96x96", type: "image/png" },
       { url: "/assets/icon-512.png", sizes: "512x512", type: "image/png" },
     ],
     apple: { url: "/assets/apple-touch-icon.png", sizes: "180x180" },
   },
   openGraph: {
     type: "website",
-    title: "jcooperkai, Agentic Engineer",
+    title: "Cooper Eckert",
     url: "/",
-    siteName: "jcooperkai",
-    images: [{ url: "/assets/share.png", type: "image/png", width: 1200, height: 630, alt: "The JC logo above jcooperkai, Agentic Engineer" }],
+    siteName: "Cooper Eckert",
+    images: [{ url: "/assets/share.png", type: "image/png", width: 1200, height: 630, alt: "The JC logo beside the name Cooper Eckert" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "jcooperkai, Agentic Engineer",
+    title: "Cooper Eckert",
     images: ["/assets/share.png"],
   },
   robots: { index: true, follow: true },
@@ -46,7 +45,7 @@ const personJsonLd = JSON.stringify({
       "@type": "WebSite",
       "@id": "https://jcooperkai.com/#website",
       url: "https://jcooperkai.com/",
-      name: "jcooperkai",
+      name: "Cooper Eckert",
       description: DESCRIPTION,
       inLanguage: "en-US",
       publisher: { "@id": "https://jcooperkai.com/#person" },
@@ -55,9 +54,9 @@ const personJsonLd = JSON.stringify({
       "@type": "ProfilePage",
       "@id": "https://jcooperkai.com/#profile",
       url: "https://jcooperkai.com/",
-      name: "jcooperkai, Agentic Engineer",
+      name: "Cooper Eckert",
       isPartOf: { "@id": "https://jcooperkai.com/#website" },
-      dateModified: "2026-11-17",
+      dateModified: "2026-12-21",
       mainEntity: { "@id": "https://jcooperkai.com/#person" },
       primaryImageOfPage: "https://jcooperkai.com/assets/share.png",
     },
@@ -67,8 +66,8 @@ const personJsonLd = JSON.stringify({
       name: "Cooper Eckert",
       alternateName: ["Cooper", "jcooperkai", "Cooper E."],
       description: DESCRIPTION,
-      jobTitle: "Head of Product & Engineering",
-      hasOccupation: { "@type": "Occupation", name: "Agentic Engineer" },
+      jobTitle: "Software Engineer",
+      hasOccupation: { "@type": "Occupation", name: "Software Engineer" },
       url: "https://jcooperkai.com/",
       image: "https://jcooperkai.com/assets/jc-avatar.png",
       email: "mailto:jcooperkai@gmail.com",
@@ -78,7 +77,9 @@ const personJsonLd = JSON.stringify({
         { "@type": "Organization", name: "Hyperlapse", url: "https://hyperlapse.com/" },
       ],
       knowsAbout: [
-        "Agentic software engineering",
+        "Astronomy",
+        "Software engineering",
+        "Biology",
         "Machine learning",
         "Neural networks",
         "Reinforcement learning",
@@ -101,8 +102,8 @@ const personJsonLd = JSON.stringify({
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#000000",
-  colorScheme: "dark",
+  themeColor: "#ffffff",
+  colorScheme: "light",
 };
 
 export default function RootLayout({
