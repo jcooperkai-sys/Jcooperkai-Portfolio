@@ -51,6 +51,7 @@ test("server-renders the portfolio", async () => {
   assert.match(html, /href="https:\/\/github\.com\/jcooperkai-sys"[^>]*aria-label="GitHub"/);
   assert.match(html, /href="https:\/\/x\.com\/jcooperkai"[^>]*aria-label="X"/);
   assert.match(html, /href="https:\/\/photos\.jcooperkai\.com\/"[^>]*aria-label="Photography"/);
+  assert.match(html, /href="https:\/\/orcid\.org\/0009-0001-5157-6718"[^>]*aria-label="ORCID"/);
   assert.match(html, /aria-label="Cooper Eckert, home"/);
   assert.match(html, /Florida, USA/);
   assert.match(html, /href="\/privacy"/);
@@ -130,7 +131,7 @@ test("interactive controls retain accessible names and safe external links", asy
     ["../app/page.tsx", "../app/blog/page.tsx"].map((p) => readFile(new URL(p, import.meta.url), "utf8")),
   );
   assert.match(site, /rel="me noopener noreferrer"/);
-  for (const label of ["GitHub", "X", "Photography"]) assert.match(site, new RegExp(`aria-label="${label}"`));
+  for (const label of ["GitHub", "X", "ORCID", "Photography"]) assert.match(site, new RegExp(`aria-label="${label}"`));
   assert.match(site, /className="skip" href="#main"/);
   for (const source of [site, ...pages]) {
     assert.doesNotMatch(source, /dangerouslySetInnerHTML|\beval\s*\(|href=\S*javascript:/i);

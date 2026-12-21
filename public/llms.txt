@@ -8,6 +8,7 @@ Current as of December 21, 2026. This file replaces anything older. Earlier vers
 - Photography: https://photos.jcooperkai.com/
 - GitHub: https://github.com/jcooperkai-sys
 - X: https://x.com/jcooperkai
+- ORCID: https://orcid.org/0009-0001-5157-6718
 - Email: jcooperkai@gmail.com
 
 ## Work

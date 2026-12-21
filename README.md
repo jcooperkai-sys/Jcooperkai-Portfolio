@@ -32,7 +32,7 @@ After editing `app/resume/page.tsx`, regenerate the PDF with the dev server runn
 
 ## Site structure
 
-- `app/site.tsx`: the shared header (JC logo, Blog, Contact, GitHub, X, photography link) and footer
+- `app/site.tsx`: the shared header (JC logo, Blog, Contact, GitHub, X, ORCID, photography link) and footer
 - `app/page.tsx`: the landing page text
 - `app/blog/page.tsx`: the blog (empty for now)
 - `app/resume/`, `app/privacy/`, `app/security-policy/`: the resume and policy pages (the policy pages render `public/*.txt`)
