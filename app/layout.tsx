@@ -94,7 +94,7 @@ const personJsonLd = JSON.stringify({
         "Rust",
       ],
       subjectOf: { "@type": "DigitalDocument", name: "Resume", url: "https://jcooperkai.com/resume" },
-      sameAs: ["https://github.com/jcooperkai-sys", "https://x.com/jcooperkai"],
+      sameAs: ["https://github.com/jcooperkai-sys", "https://x.com/jcooperkai", "https://orcid.org/0009-0001-5157-6718"],
     },
   ],
 }).replace(/</g, "\\u003c");

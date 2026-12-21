@@ -16,7 +16,7 @@ The current site is described in `README.md`; security boundaries are in `SECURI
 
 - White background, black text, one link blue (`#0000ee`) used only for inline links such as Hyperlapse.
 - The black JC logo sits top left and links home. The favicon is the inverse: black JC on a white tile.
-- Header order: Blog, Contact, then GitHub, X and a camera icon that links to photos.jcooperkai.com.
+- Header order: Blog, Contact, then GitHub, X, an ORCID iD icon and a camera icon that links to photos.jcooperkai.com.
 - No Projects page or nav link: Cooper removed them on 2026-12-21. The resume still lists projects.
 - System fonts only, so nothing blocks first paint. No third-party requests from the browser.
 - No animation and no client-side JavaScript components.
