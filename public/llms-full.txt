@@ -23,7 +23,6 @@ I'm currently a software engineer at Hyperlapse (https://hyperlapse.com/), a sto
 
 - Home: https://jcooperkai.com/ (the introduction above)
 - Blog: https://jcooperkai.com/blog (nothing here yet)
-- Projects: https://jcooperkai.com/projects (nothing here yet)
 - Photography: https://photos.jcooperkai.com/ (a separate site, linked from the camera icon in the header)
 
 ## Policies

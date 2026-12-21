@@ -35,7 +35,6 @@ export function Site({ children }: { children: React.ReactNode }) {
         <nav aria-label="Site">
           <ul className="nav">
             <li><a href="/blog">Blog</a></li>
-            <li><a href="/projects">Projects</a></li>
             <li><a href={`mailto:${EMAIL}`}>Contact</a></li>
           </ul>
           <ul className="nav nav-icons">
