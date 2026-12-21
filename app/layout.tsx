@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 const DESCRIPTION =
-  "Cooper Eckert (jcooperkai) is a software engineer at Hyperlapse in Florida, USA. This site lists his projects and how to reach him.";
+  "Cooper Eckert (jcooperkai) is a software engineer at Hyperlapse in Florida, USA.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://jcooperkai.com"),

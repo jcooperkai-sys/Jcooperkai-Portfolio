@@ -45,7 +45,7 @@ test("server-renders the portfolio", async () => {
   assert.match(html, /don(?:'|&#x27;|&#39;)t take that literally/);
   assert.match(html, /astronomy, computer science, software engineering, machine learning and biology\./);
   assert.match(html, /software engineer at(?:<!-- -->)? <a class="accent" href="https:\/\/hyperlapse\.com\/"[^>]*>Hyperlapse<\/a>\./);
-  for (const [label, href] of [["Blog", "/blog"], ["Projects", "/projects"], ["Contact", "mailto:jcooperkai@gmail.com"]]) {
+  for (const [label, href] of [["Blog", "/blog"], ["Contact", "mailto:jcooperkai@gmail.com"]]) {
     assert.match(html, new RegExp(`href="${href}">${label}<`), `missing nav ${label}`);
   }
   assert.match(html, /href="https:\/\/github\.com\/jcooperkai-sys"[^>]*aria-label="GitHub"/);
@@ -59,7 +59,7 @@ test("server-renders the portfolio", async () => {
   assert.match(html, /© 2026 Cooper Eckert/);
   // The landing page carries no project list; projects live on /projects.
   assert.doesNotMatch(html, /GGUF Token Decoder|HisokaOS|Drone Racing/);
-  assert.doesNotMatch(html, /\/api\/github|Ask AI|class="sky/);
+  assert.doesNotMatch(html, /\/api\/github|Ask AI|class="sky|href="\/projects"/);
   assert.doesNotMatch(html, /webbify|Wingwall|Sentinel|San Diego/i);
   assert.match(html, /<meta property="og:image" content="https:\/\/jcooperkai\.com\/assets\/share\.png"/);
   assert.match(html, /<meta name="twitter:image" content="https:\/\/jcooperkai\.com\/assets\/share\.png"/);
@@ -88,15 +88,11 @@ test("the blog page says it is empty", async () => {
   assert.match(html, />Nothing here yet\.</);
 });
 
-test("the projects page says it is empty", async () => {
-  const response = await render("http://localhost/projects");
-  assert.equal(response.status, 200);
-  const html = await response.text();
-  assert.match(html, /<title>Projects, Cooper Eckert<\/title>/);
-  assert.match(html, />Nothing here yet\.</);
-  assert.doesNotMatch(html, /GGUF Token Decoder|HisokaOS|Drone Racing|Latent Diffusion/);
-  const gone = await render("http://localhost/projects/hisokaos");
-  assert.equal(gone.status, 404);
+test("there is no projects page", async () => {
+  for (const path of ["/projects", "/projects/hisokaos"]) {
+    const response = await render(`http://localhost${path}`);
+    assert.equal(response.status, 404, path);
+  }
 });
 
 test("all authored local assets and downloadable files exist", async () => {
@@ -131,7 +127,7 @@ test("all authored local assets and downloadable files exist", async () => {
 test("interactive controls retain accessible names and safe external links", async () => {
   const site = await readFile(new URL("../app/site.tsx", import.meta.url), "utf8");
   const pages = await Promise.all(
-    ["../app/page.tsx", "../app/projects/page.tsx", "../app/blog/page.tsx"].map((p) => readFile(new URL(p, import.meta.url), "utf8")),
+    ["../app/page.tsx", "../app/blog/page.tsx"].map((p) => readFile(new URL(p, import.meta.url), "utf8")),
   );
   assert.match(site, /rel="me noopener noreferrer"/);
   for (const label of ["GitHub", "X", "Photography"]) assert.match(site, new RegExp(`aria-label="${label}"`));

@@ -1,6 +1,6 @@
 # Cooper Eckert
 
-> Personal site of Cooper Eckert (jcooperkai), a software engineer at Hyperlapse in Florida, USA. The site has a short introduction and contact links. The blog and projects pages are empty for now.
+> Personal site of Cooper Eckert (jcooperkai), a software engineer at Hyperlapse in Florida, USA. The site has a short introduction and contact links. The blog is empty for now.
 
 Current as of December 21, 2026. This file replaces anything older. Earlier versions of the site are retired: a black star-field design, a GitHub activity chart, a skills list, project write-ups, an "Ask AI" panel, a San Diego location and a retro research-lab page are all out of date.
 

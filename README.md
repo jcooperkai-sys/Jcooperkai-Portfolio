@@ -1,7 +1,7 @@
 # jcooperkai.com
 
 Personal site of Cooper Eckert (`jcooperkai`). A plain white page with black text: a short intro, an
-empty projects page, an empty blog, and contact links.
+empty blog, and contact links.
 
 ## Local preview
 
@@ -32,9 +32,8 @@ After editing `app/resume/page.tsx`, regenerate the PDF with the dev server runn
 
 ## Site structure
 
-- `app/site.tsx`: the shared header (JC logo, Blog, Projects, Contact, GitHub, X, photography link) and footer
+- `app/site.tsx`: the shared header (JC logo, Blog, Contact, GitHub, X, photography link) and footer
 - `app/page.tsx`: the landing page text
-- `app/projects/page.tsx`: projects (empty for now)
 - `app/blog/page.tsx`: the blog (empty for now)
 - `app/resume/`, `app/privacy/`, `app/security-policy/`: the resume and policy pages (the policy pages render `public/*.txt`)
 - `app/logo.tsx`: the JC logo as inline SVG
