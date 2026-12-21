@@ -43,21 +43,6 @@ h1 { font-size: 28px; line-height: 1.25; font-weight: 600; letter-spacing: -0.01
 .doc ul { padding-left: 20px; list-style: disc; }
 .doc li + li { margin-top: 6px; }
 
-.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 28px; margin-top: 32px; }
-.card { display: flex; flex-direction: column; gap: 4px; text-decoration: none; }
-.cover { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; margin-bottom: 10px; border: 1px solid var(--line); background: #f4f4f4; }
-.cover-contain { object-fit: contain; padding: 18%; }
-.card-name { font-weight: 600; }
-.card:hover .card-name { text-decoration: underline; }
-.card-short { color: var(--muted); font-size: 15px; line-height: 1.5; }
-.more { margin-top: 48px; color: var(--muted); font-size: 15px; }
-
-.back { margin-bottom: 20px; font-size: 15px; }
-.back a { display: inline-flex; align-items: center; min-height: 44px; }
-.media { display: grid; gap: 32px; margin-top: 48px; }
-.media img, .media video { display: block; width: 100%; border: 1px solid var(--line); background: #f4f4f4; }
-.media figcaption { margin-top: 8px; color: var(--muted); font-size: 15px; }
-.media-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 
 .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin-top: 96px; padding: 24px 0 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
 .foot p { display: flex; flex-wrap: wrap; align-items: center; gap: 0 18px; min-height: 44px; }
@@ -85,8 +70,6 @@ h1 { font-size: 28px; line-height: 1.25; font-weight: 600; letter-spacing: -0.01
   .head nav { gap: 0 4px; margin-left: -10px; }
   .home { font-size: 18px; }
   .home h1, h1 { font-size: 26px; }
-  .cards { grid-template-columns: 1fr; gap: 32px; }
-  .media-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .paper { padding: 24px 18px; }
   .paper-line { flex-direction: column; gap: 0; }
   .paper-skills > div { grid-template-columns: 1fr; gap: 0; }

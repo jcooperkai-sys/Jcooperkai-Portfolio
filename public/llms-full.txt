@@ -1,11 +1,11 @@
 # Cooper Eckert
 
-> Personal site of Cooper Eckert (jcooperkai), a software engineer at Hyperlapse in Florida, USA. This file carries every description on the site.
+> Personal site of Cooper Eckert (jcooperkai), a software engineer at Hyperlapse in Florida, USA. This file carries everything the site says.
 
-Current as of December 21, 2026. This file replaces anything older. Earlier versions of the site are retired: a black star-field design, a GitHub activity chart, a skills list, an "Ask AI" panel, a San Diego location and a retro research-lab page are all out of date.
+Current as of December 21, 2026. This file replaces anything older. Earlier versions of the site are retired: a black star-field design, a GitHub activity chart, a skills list, project write-ups, an "Ask AI" panel, a San Diego location and a retro research-lab page are all out of date.
 
 - Site: https://jcooperkai.com/
-- Projects: https://jcooperkai.com/projects
+- Photography: https://photos.jcooperkai.com/
 - Resume: https://jcooperkai.com/resume
 - GitHub: https://github.com/jcooperkai-sys
 - X: https://x.com/jcooperkai
@@ -19,53 +19,12 @@ I believe people using AI should be able to do whatever they want (don't take th
 
 I'm currently a software engineer at Hyperlapse (https://hyperlapse.com/), a stock-footage marketplace.
 
-## Projects
+## Pages
 
-### GGUF Token Decoder
-
-https://jcooperkai.com/projects/gguf-token-decoder
-
-Turns a local GGUF model's raw token IDs back into text using only the model file, with no ML framework.
-
-Python , MIT.
-
-### Autonomous Drone Racing Policy
-
-https://jcooperkai.com/projects/drone-racing-policy
-
-A neural control policy that races a drone through gates. A PPO teacher with full state trains an onboard student that flies from a 64×48 depth image and noisy IMU state, and an analytic gap-centering module handles tight openings.
-
-It outputs thrust and body rates at 100 Hz with no autopilot underneath. In simulation the student reaches 100% success on all three fixed tracks with nominal dynamics, and the gap module was validated in PyBullet.
-
-Python , PyTorch , Private.
-
-### Drone Racing Gym
-
-https://jcooperkai.com/projects/drone-racing-gym
-
-A quadrotor gate-racing environment in PyTorch that simulates thousands of drones in parallel at 400 Hz. It takes thrust and body-rate commands like an FPV pilot in acro mode, and has a PyBullet backend and renderer for validation and video.
-
-The racing policy trained in it at about 266,000 environment steps per second on one GPU.
-
-Python , PyTorch , Private.
-
-### HisokaOS
-
-https://jcooperkai.com/projects/hisokaos
-
-A 32-bit x86 operating system I wrote from scratch in C and assembly. It boots its own kernel in QEMU to an interactive shell, with paging, PCI, an RTL8139 network driver and a RAM filesystem.
-
-C , MIT , Private.
-
-### Latent Diffusion Image Generator
-
-https://jcooperkai.com/projects/latent-diffusion
-
-An image generator on a 6 GB consumer GPU. I instantiate the full latent diffusion architecture myself (U-Net, VAE, CLIP text encoder, DDIM scheduler) and load open pretrained weights into it. It loads on demand and unloads itself when idle.
-
-I call it Ducky Diffusion. The project page shows images it generated.
-
-Python , PyTorch , Private.
+- Home: https://jcooperkai.com/ (the introduction above)
+- Blog: https://jcooperkai.com/blog (nothing here yet)
+- Projects: https://jcooperkai.com/projects (nothing here yet)
+- Photography: https://photos.jcooperkai.com/ (a separate site, linked from the camera icon in the header)
 
 ## Policies
 

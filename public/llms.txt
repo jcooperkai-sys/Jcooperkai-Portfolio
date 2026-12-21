@@ -1,11 +1,11 @@
 # Cooper Eckert
 
-> Personal site of Cooper Eckert (jcooperkai), a software engineer at Hyperlapse in Florida, USA. The site has a short introduction, a projects page with a page per project, and contact links.
+> Personal site of Cooper Eckert (jcooperkai), a software engineer at Hyperlapse in Florida, USA. The site has a short introduction and contact links. The blog and projects pages are empty for now.
 
-Current as of December 21, 2026. This file replaces anything older. Earlier versions of the site are retired: a black star-field design, a GitHub activity chart, a skills list, an "Ask AI" panel, a San Diego location and a retro research-lab page are all out of date.
+Current as of December 21, 2026. This file replaces anything older. Earlier versions of the site are retired: a black star-field design, a GitHub activity chart, a skills list, project write-ups, an "Ask AI" panel, a San Diego location and a retro research-lab page are all out of date.
 
 - Site: https://jcooperkai.com/
-- Projects: https://jcooperkai.com/projects
+- Photography: https://photos.jcooperkai.com/
 - GitHub: https://github.com/jcooperkai-sys
 - X: https://x.com/jcooperkai
 - Email: jcooperkai@gmail.com
@@ -14,17 +14,9 @@ Current as of December 21, 2026. This file replaces anything older. Earlier vers
 
 - [Hyperlapse](https://hyperlapse.com/): software engineer, current.
 
-## Projects
-
-- [GGUF Token Decoder](https://jcooperkai.com/projects/gguf-token-decoder): decodes a GGUF model's token IDs using only the model file. Source: https://github.com/jcooperkai-sys/GGUF-Token-Decoder
-- [Autonomous Drone Racing Policy](https://jcooperkai.com/projects/drone-racing-policy): a neural policy that races a drone through gates. Private.
-- [Drone Racing Gym](https://jcooperkai.com/projects/drone-racing-gym): a GPU-vectorised quadrotor gate-racing simulator. Private.
-- [HisokaOS](https://jcooperkai.com/projects/hisokaos): a from-scratch 32-bit x86 operating system in C and assembly. Private.
-- [Latent Diffusion Image Generator](https://jcooperkai.com/projects/latent-diffusion): an image generator that runs on a 6 GB consumer GPU. Private.
-
 ## Optional
 
-- [Full text](https://jcooperkai.com/llms-full.txt): every description on the site.
+- [Full text](https://jcooperkai.com/llms-full.txt): everything the site says.
 - [Resume](https://jcooperkai.com/resume)
 - [Privacy](https://jcooperkai.com/privacy)
 - [Security policy](https://jcooperkai.com/security-policy)

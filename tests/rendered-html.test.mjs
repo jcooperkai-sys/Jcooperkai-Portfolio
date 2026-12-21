@@ -88,55 +88,29 @@ test("the blog page says it is empty", async () => {
   assert.match(html, />Nothing here yet\.</);
 });
 
-test("the projects page links every project to its own page", async () => {
-  const { projects } = await import("../app/projects/data.ts");
+test("the projects page says it is empty", async () => {
   const response = await render("http://localhost/projects");
   assert.equal(response.status, 200);
   const html = await response.text();
   assert.match(html, /<title>Projects, Cooper Eckert<\/title>/);
-  const names = ["GGUF Token Decoder", "Autonomous Drone Racing Policy", "Drone Racing Gym", "HisokaOS", "Latent Diffusion Image Generator"];
-  assert.deepEqual(projects.map((p) => p.name), names);
-  for (const p of projects) {
-    assert.match(html, new RegExp(`href="/projects/${p.slug}"`), p.slug);
-    assert.ok(html.includes(`src="${p.cover.src}"`), `${p.slug}: missing cover`);
-  }
-  assert.doesNotMatch(html, /Perimeter Net|Flagger|Personal Agent Harness/);
-});
-
-test("each project page shows its description and media", async () => {
-  const { projects } = await import("../app/projects/data.ts");
-  for (const p of projects) {
-    const response = await render(`http://localhost/projects/${p.slug}`);
-    assert.equal(response.status, 200, p.slug);
-    const html = await response.text();
-    assert.ok(html.includes(`<title>${p.name}, Cooper Eckert</title>`), `${p.slug}: title`);
-    assert.match(html, /href="\/projects">All projects</);
-    for (const m of p.media) {
-      assert.ok(html.includes(m.kind === "video" ? `src="${m.full}"` : `href="${m.full}"`), `${p.slug}: missing ${m.full}`);
-    }
-    if (p.source) assert.ok(html.includes(`href="${p.source}"`), `${p.slug}: missing source link`);
-    for (const text of p.about) assert.ok(html.includes(text.replace(/'/g, "&#x27;")) || html.includes(text), `${p.slug}: missing description`);
-  }
-  const drone = await (await render("http://localhost/projects/drone-racing-policy")).text();
-  assert.match(drone, /<video[^>]*controls/);
-  assert.match(drone, /preload="none"/);
-  const missing = await render("http://localhost/projects/not-a-project");
-  assert.equal(missing.status, 404);
+  assert.match(html, />Nothing here yet\.</);
+  assert.doesNotMatch(html, /GGUF Token Decoder|HisokaOS|Drone Racing|Latent Diffusion/);
+  const gone = await render("http://localhost/projects/hisokaos");
+  assert.equal(gone.status, 404);
 });
 
 test("all authored local assets and downloadable files exist", async () => {
-  const [page, data, css] = await Promise.all([
+  const [page, css] = await Promise.all([
     readFile(new URL("../app/layout.tsx", import.meta.url), "utf8"),
-    readFile(new URL("../app/projects/data.ts", import.meta.url), "utf8"),
     readFile(new URL("../app/globals.css", import.meta.url), "utf8"),
   ]);
   const references = new Set(
-    [...`${page}\n${data}\n${css}`.matchAll(/["'(](\/(?:assets|downloads)\/[^"'()]+)["')]/g)].map(
+    [...`${page}\n${css}`.matchAll(/["'(](\/(?:assets|downloads)\/[^"'()]+)["')]/g)].map(
       (match) => match[1],
     ),
   );
 
-  assert.ok(references.size >= 8, "expected a complete set of local artifacts");
+  assert.ok(references.size >= 6, "expected a complete set of local artifacts");
   for (const file of ["share.png", "og.png", "apple-touch-icon.png", "icon.svg", "icon-512.png", "jc-avatar.png"]) {
     await access(new URL(`../public/assets/${file}`, import.meta.url));
   }
@@ -157,7 +131,7 @@ test("all authored local assets and downloadable files exist", async () => {
 test("interactive controls retain accessible names and safe external links", async () => {
   const site = await readFile(new URL("../app/site.tsx", import.meta.url), "utf8");
   const pages = await Promise.all(
-    ["../app/page.tsx", "../app/projects/page.tsx", "../app/projects/[slug]/page.tsx"].map((p) => readFile(new URL(p, import.meta.url), "utf8")),
+    ["../app/page.tsx", "../app/projects/page.tsx", "../app/blog/page.tsx"].map((p) => readFile(new URL(p, import.meta.url), "utf8")),
   );
   assert.match(site, /rel="me noopener noreferrer"/);
   for (const label of ["GitHub", "X", "Photography"]) assert.match(site, new RegExp(`aria-label="${label}"`));
@@ -431,12 +405,12 @@ test("llms.txt files describe the current site", async () => {
   for (const [name, text] of [["llms.txt", brief], ["llms-full.txt", full]]) {
     assert.match(text, /jcooperkai/, `${name}: missing the handle`);
     assert.match(text, /software engineer at Hyperlapse/, `${name}: missing the role`);
-    for (const project of ["GGUF Token Decoder", "Autonomous Drone Racing Policy", "Drone Racing Gym", "HisokaOS", "Latent Diffusion Image Generator", "Hyperlapse"]) {
+    for (const project of ["Hyperlapse", "photos.jcooperkai.com"]) {
       assert.ok(text.includes(project), `${name}: missing ${project}`);
     }
     assert.doesNotMatch(text, /Buddy|AI Lab|visitor|—/, `${name}: carries retired content or an em dash`);
   }
-  assert.ok(full.length > brief.length * 1.5, "llms-full.txt should be substantially longer than llms.txt");
+  assert.ok(full.length > brief.length, "llms-full.txt should carry more than llms.txt");
 
   // robots.txt should point at them, or nothing will find them.
   const robots = await readFile(new URL("../public/robots.txt", import.meta.url), "utf8");
@@ -570,14 +544,6 @@ test("policy and resume pages render as pages", async () => {
     assert.match(html, /href="\/"/, `${path}: no way back home`);
   }
   await access(new URL("../public/assets/Cooper-Eckert-Resume.pdf", import.meta.url));
-});
-
-test("every project media file exists", async () => {
-  const data = await readFile(new URL("../app/projects/data.ts", import.meta.url), "utf8");
-  const files = [...data.matchAll(/"(\/assets\/[^"]+)"/g)].map((m) => m[1]);
-  assert.ok(files.length >= 90, "expected the full set of project media");
-  const posters = [...data.matchAll(/kind: "video", thumb: "([^"]+)-thumb\.webp"/g)].map((m) => `${m[1]}.webp`);
-  await Promise.all([...files, ...posters].map((file) => access(new URL(`../public${file}`, import.meta.url))));
 });
 
 test("video is allowed only from this site", async () => {

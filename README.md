@@ -1,7 +1,7 @@
 # jcooperkai.com
 
-Personal site of Cooper Eckert (`jcooperkai`). A plain white page with black text: a short intro, a
-projects page with a page per project, an empty blog, and contact links.
+Personal site of Cooper Eckert (`jcooperkai`). A plain white page with black text: a short intro, an
+empty projects page, an empty blog, and contact links.
 
 ## Local preview
 
@@ -34,15 +34,14 @@ After editing `app/resume/page.tsx`, regenerate the PDF with the dev server runn
 
 - `app/site.tsx`: the shared header (JC logo, Blog, Projects, Contact, GitHub, X, photography link) and footer
 - `app/page.tsx`: the landing page text
-- `app/projects/data.ts`: every project, its description and its media (images and videos)
-- `app/projects/page.tsx`, `app/projects/[slug]/page.tsx`: the project list and one page per project
+- `app/projects/page.tsx`: projects (empty for now)
 - `app/blog/page.tsx`: the blog (empty for now)
 - `app/resume/`, `app/privacy/`, `app/security-policy/`: the resume and policy pages (the policy pages render `public/*.txt`)
 - `app/logo.tsx`: the JC logo as inline SVG
 - `app/globals.css`: all styles
 - `worker/index.ts`: Cloudflare Worker entry, response headers, read-back routes
 - `worker/github.ts`: `/api/github`, the public GitHub contribution calendar (no longer shown on the site)
-- `public/assets/`: logo, favicons, share image, project covers, project media
+- `public/assets/`: logo, favicons, share image, and media from earlier versions of the site
 - `SECURITY.md`: threat model, enforced boundaries and hosting-account checklist
 
 ## Shipping
