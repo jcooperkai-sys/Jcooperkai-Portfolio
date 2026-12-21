@@ -40,64 +40,98 @@ test("server-renders the portfolio", async () => {
   assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
 
   const html = await response.text();
-  assert.match(html, /<title>jcooperkai, Agentic Engineer<\/title>/);
-  assert.match(html, /Agentic Engineer/);
-  for (const heading of ["Experience", "Projects", "All projects", "Other projects", "Skills", "Interests", "Gallery"]) {
-    assert.match(html, new RegExp(`>${heading}<`), `missing section ${heading}`);
+  assert.match(html, /<title>Cooper Eckert<\/title>/);
+  assert.match(html, /Hi, I(?:'|&#x27;|&#39;)m Cooper Eckert\./);
+  assert.match(html, /don(?:'|&#x27;|&#39;)t take that literally/);
+  assert.match(html, /astronomy, computer science, software engineering, machine learning and biology\./);
+  assert.match(html, /software engineer at(?:<!-- -->)? <a class="accent" href="https:\/\/hyperlapse\.com\/"[^>]*>Hyperlapse<\/a>\./);
+  for (const [label, href] of [["Blog", "/blog"], ["Projects", "/projects"], ["Contact", "mailto:jcooperkai@gmail.com"]]) {
+    assert.match(html, new RegExp(`href="${href}">${label}<`), `missing nav ${label}`);
   }
-  const order = ["Autonomous Drone Racing Policy", "GGUF Token Decoder", "HisokaOS"].map((n) => html.indexOf(n));
-  assert.ok(order.every((n) => n > 0) && order[0] < order[1] && order[1] < order[2], "featured order");
+  assert.match(html, /href="https:\/\/github\.com\/jcooperkai-sys"[^>]*aria-label="GitHub"/);
+  assert.match(html, /href="https:\/\/x\.com\/jcooperkai"[^>]*aria-label="X"/);
+  assert.match(html, /href="https:\/\/photos\.jcooperkai\.com\/"[^>]*aria-label="Photography"/);
+  assert.match(html, /aria-label="Cooper Eckert, home"/);
   assert.match(html, /Florida, USA/);
-  assert.match(html, /Head of Product &amp; Engineering/);
-  assert.match(html, /Personal Agent Harness/);
-  assert.doesNotMatch(html, /Ducky Studio|Editor Browser|App Installer|Transactional Relational|Live at webbify/);
-  assert.doesNotMatch(html, /webbify/i);
-  assert.match(html, /href="#gallery-drone"/);
-  assert.match(html, /id="gallery-drone"/);
-  assert.match(html, /Drone Racing Gym/);
-  assert.match(html, /href="#gallery-gym"/);
-  assert.match(html, /id="gallery-gym"/);
-  assert.doesNotMatch(html, /Sentinel/);
-  assert.match(html, /href="\/resume"/);
   assert.match(html, /href="\/privacy"/);
   assert.match(html, /href="\/security-policy"/);
-  assert.match(html, />Ask AI</);
-  assert.match(html, /class="nav-toggle"[^>]*aria-expanded="false"[^>]*aria-controls="nav-list"/);
-  assert.match(html, /aria-label="Open menu"/);
-  assert.doesNotMatch(html, /San Diego/);
-  assert.match(html, />GitHub activity</);
-  assert.match(html, /© 2026 Cooper\. E/);
-  assert.match(html, /See more projects on GitHub/);
-  // Pinned projects are not repeated in the list under them.
-  for (const repo of ["HisokaOS", "The-Lazy-Driver", "Bill", "Reachy-RL"]) {
-    assert.doesNotMatch(html, new RegExp(`href="https://github.com/jcooperkai-sys/${repo}"`));
-  }
-  assert.doesNotMatch(html, /Wingwall|gallery\/wingwall|Cooper circuit/);
+  assert.match(html, />jcooperkai@gmail\.com</);
+  assert.match(html, /© 2026 Cooper Eckert/);
+  // The landing page carries no project list; projects live on /projects.
+  assert.doesNotMatch(html, /GGUF Token Decoder|HisokaOS|Drone Racing/);
+  assert.doesNotMatch(html, /\/api\/github|Ask AI|class="sky/);
+  assert.doesNotMatch(html, /webbify|Wingwall|Sentinel|San Diego/i);
   assert.match(html, /<meta property="og:image" content="https:\/\/jcooperkai\.com\/assets\/share\.png"/);
   assert.match(html, /<meta name="twitter:image" content="https:\/\/jcooperkai\.com\/assets\/share\.png"/);
-  assert.match(html, /rel="icon" href="\/favicon\.ico\?v=2"/);
+  assert.match(html, /rel="icon" href="\/favicon\.ico\?v=3"/);
   assert.match(html, /rel="apple-touch-icon" href="\/assets\/apple-touch-icon\.png"/);
   assert.match(html, /<meta name="twitter:card" content="summary_large_image"/);
-  assert.match(html, /<meta name="description" content="jcooperkai is Cooper Eckert, an agentic engineer in Florida, USA\./);
-  assert.match(html, /<meta property="og:description" content="jcooperkai is Cooper/);
+  assert.match(html, /<meta name="theme-color" content="#ffffff"/);
+  assert.match(html, /<meta name="description" content="Cooper Eckert \(jcooperkai\) is a software engineer at Hyperlapse in Florida, USA\./);
   const ld = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
   const person = ld["@graph"].find((node) => node["@type"] === "Person");
   assert.equal(person.name, "Cooper Eckert");
+  assert.equal(person.jobTitle, "Software Engineer");
   assert.deepEqual(person.worksFor.map((org) => org.name), ["Hyperlapse"]);
   assert.equal(person.address.addressRegion, "FL");
   assert.ok(ld["@graph"].some((node) => node["@type"] === "ProfilePage"));
-  // Retired site content must never come back.
   assert.doesNotMatch(html, /Buddy|VISITOR COUNTER|AI Lab|Research Papers|\/api\/visits|\/api\/buddy/i);
   assert.doesNotMatch(html, /\[(?:YOUR|PLACE|ADD|REPLACE)\b/i);
+  assert.doesNotMatch(html, /—/);
+});
+
+test("the blog page says it is empty", async () => {
+  const response = await render("http://localhost/blog");
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  assert.match(html, /<title>Blog, Cooper Eckert<\/title>/);
+  assert.match(html, />Nothing here yet\.</);
+});
+
+test("the projects page links every project to its own page", async () => {
+  const { projects } = await import("../app/projects/data.ts");
+  const response = await render("http://localhost/projects");
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  assert.match(html, /<title>Projects, Cooper Eckert<\/title>/);
+  const names = ["GGUF Token Decoder", "Autonomous Drone Racing Policy", "Drone Racing Gym", "HisokaOS", "Latent Diffusion Image Generator"];
+  assert.deepEqual(projects.map((p) => p.name), names);
+  for (const p of projects) {
+    assert.match(html, new RegExp(`href="/projects/${p.slug}"`), p.slug);
+    assert.ok(html.includes(`src="${p.cover.src}"`), `${p.slug}: missing cover`);
+  }
+  assert.doesNotMatch(html, /Perimeter Net|Flagger|Personal Agent Harness/);
+});
+
+test("each project page shows its description and media", async () => {
+  const { projects } = await import("../app/projects/data.ts");
+  for (const p of projects) {
+    const response = await render(`http://localhost/projects/${p.slug}`);
+    assert.equal(response.status, 200, p.slug);
+    const html = await response.text();
+    assert.ok(html.includes(`<title>${p.name}, Cooper Eckert</title>`), `${p.slug}: title`);
+    assert.match(html, /href="\/projects">All projects</);
+    for (const m of p.media) {
+      assert.ok(html.includes(m.kind === "video" ? `src="${m.full}"` : `href="${m.full}"`), `${p.slug}: missing ${m.full}`);
+    }
+    if (p.source) assert.ok(html.includes(`href="${p.source}"`), `${p.slug}: missing source link`);
+    for (const text of p.about) assert.ok(html.includes(text.replace(/'/g, "&#x27;")) || html.includes(text), `${p.slug}: missing description`);
+  }
+  const drone = await (await render("http://localhost/projects/drone-racing-policy")).text();
+  assert.match(drone, /<video[^>]*controls/);
+  assert.match(drone, /preload="none"/);
+  const missing = await render("http://localhost/projects/not-a-project");
+  assert.equal(missing.status, 404);
 });
 
 test("all authored local assets and downloadable files exist", async () => {
-  const [page, css] = await Promise.all([
-    readFile(new URL("../app/page.tsx", import.meta.url), "utf8"),
+  const [page, data, css] = await Promise.all([
+    readFile(new URL("../app/layout.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../app/projects/data.ts", import.meta.url), "utf8"),
     readFile(new URL("../app/globals.css", import.meta.url), "utf8"),
   ]);
   const references = new Set(
-    [...`${page}\n${css}`.matchAll(/["'(](\/(?:assets|downloads)\/[^"'()]+)["')]/g)].map(
+    [...`${page}\n${data}\n${css}`.matchAll(/["'(](\/(?:assets|downloads)\/[^"'()]+)["')]/g)].map(
       (match) => match[1],
     ),
   );
@@ -121,19 +155,19 @@ test("all authored local assets and downloadable files exist", async () => {
 });
 
 test("interactive controls retain accessible names and safe external links", async () => {
-  const page = await readFile(
-    new URL("../app/page.tsx", import.meta.url),
-    "utf8",
+  const site = await readFile(new URL("../app/site.tsx", import.meta.url), "utf8");
+  const pages = await Promise.all(
+    ["../app/page.tsx", "../app/projects/page.tsx", "../app/projects/[slug]/page.tsx"].map((p) => readFile(new URL(p, import.meta.url), "utf8")),
   );
-
-  const gallery = await readFile(new URL("../app/gallery.tsx", import.meta.url), "utf8");
-  assert.match(page, /rel="noopener noreferrer"/);
-  assert.match(page, /aria-label="Find me elsewhere"/);
-  assert.match(gallery, /ArrowRight/);
-  assert.match(gallery, /ArrowLeft/);
-  assert.match(gallery, /aria-label="Next image"/);
-  assert.doesNotMatch(gallery, /dangerouslySetInnerHTML|\beval\s*\(|javascript:/i);
-  assert.doesNotMatch(page, /dangerouslySetInnerHTML|\beval\s*\(|href=\S*javascript:/i);
+  assert.match(site, /rel="me noopener noreferrer"/);
+  for (const label of ["GitHub", "X", "Photography"]) assert.match(site, new RegExp(`aria-label="${label}"`));
+  assert.match(site, /className="skip" href="#main"/);
+  for (const source of [site, ...pages]) {
+    assert.doesNotMatch(source, /dangerouslySetInnerHTML|\beval\s*\(|href=\S*javascript:/i);
+    for (const anchor of source.matchAll(/<a [^>]*href="https?:[^"]*"[^>]*>/g)) {
+      assert.match(anchor[0], /rel="[^"]*noopener noreferrer"/, anchor[0]);
+    }
+  }
 });
 
 test("production responses include defensive browser headers", async () => {
@@ -396,8 +430,8 @@ test("llms.txt files describe the current site", async () => {
   ]);
   for (const [name, text] of [["llms.txt", brief], ["llms-full.txt", full]]) {
     assert.match(text, /jcooperkai/, `${name}: missing the handle`);
-    assert.match(text, /Agentic Engineer|agentic engineer/, `${name}: missing the role`);
-    for (const project of ["GGUF Token Decoder", "Perimeter Net", "HisokaOS", "Hyperlapse"]) {
+    assert.match(text, /software engineer at Hyperlapse/, `${name}: missing the role`);
+    for (const project of ["GGUF Token Decoder", "Autonomous Drone Racing Policy", "Drone Racing Gym", "HisokaOS", "Latent Diffusion Image Generator", "Hyperlapse"]) {
       assert.ok(text.includes(project), `${name}: missing ${project}`);
     }
     assert.doesNotMatch(text, /Buddy|AI Lab|visitor|—/, `${name}: carries retired content or an em dash`);
@@ -538,11 +572,12 @@ test("policy and resume pages render as pages", async () => {
   await access(new URL("../public/assets/Cooper-Eckert-Resume.pdf", import.meta.url));
 });
 
-test("every gallery file named in the page exists", async () => {
-  const page = await readFile(new URL("../app/page.tsx", import.meta.url), "utf8");
-  const files = [...page.matchAll(/"(\/assets\/gallery\/[^"]+)"/g)].map((m) => m[1]);
-  assert.ok(files.length >= 40, "expected the full gallery");
-  await Promise.all(files.map((file) => access(new URL(`../public${file}`, import.meta.url))));
+test("every project media file exists", async () => {
+  const data = await readFile(new URL("../app/projects/data.ts", import.meta.url), "utf8");
+  const files = [...data.matchAll(/"(\/assets\/[^"]+)"/g)].map((m) => m[1]);
+  assert.ok(files.length >= 90, "expected the full set of project media");
+  const posters = [...data.matchAll(/kind: "video", thumb: "([^"]+)-thumb\.webp"/g)].map((m) => `${m[1]}.webp`);
+  await Promise.all([...files, ...posters].map((file) => access(new URL(`../public${file}`, import.meta.url))));
 });
 
 test("video is allowed only from this site", async () => {

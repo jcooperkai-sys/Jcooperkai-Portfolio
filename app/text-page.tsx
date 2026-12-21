@@ -1,3 +1,5 @@
+import { Site } from "./site";
+
 type Block = { kind: "heading" | "paragraph"; text: string } | { kind: "list"; items: string[] };
 
 function sentenceCase(text: string) {
@@ -28,38 +30,25 @@ function parse(source: string) {
 export function TextPage({ source, plain }: { source: string; plain: string }) {
   const { title, updated, blocks } = parse(source);
   return (
-    <>
-      <div className="sky" aria-hidden="true">
-        <div className="sky-a" />
-        <div className="sky-b" />
-        <div className="sky-c" />
+    <Site>
+      <div className="prose doc">
+        <h1>{title}</h1>
+        {updated && <p className="meta">{updated}</p>}
+        {blocks.map((block, i) =>
+          block.kind === "heading" ? (
+            <h2 key={i}>{block.text}</h2>
+          ) : block.kind === "list" ? (
+            <ul key={i}>
+              {block.items.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          ) : (
+            <p key={i}>{block.text}</p>
+          ),
+        )}
+        <p><a href={plain}>Plain text version</a></p>
       </div>
-      <div className="frame">
-        <header className="top">
-          <a className="brand" href="/">jcooperkai</a>
-        </header>
-        <main className="doc" id="main">
-          <h1 className="label">{title}</h1>
-          {updated && <p className="doc-updated">{updated}</p>}
-          {blocks.map((block, i) =>
-            block.kind === "heading" ? (
-              <h2 key={i}>{block.text}</h2>
-            ) : block.kind === "list" ? (
-              <ul key={i}>
-                {block.items.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            ) : (
-              <p key={i}>{block.text}</p>
-            ),
-          )}
-          <p className="doc-links">
-            <a className="link-button" href="/">Back home</a>
-            <a className="link-button" href={plain}>Plain text version</a>
-          </p>
-        </main>
-      </div>
-    </>
+    </Site>
   );
 }

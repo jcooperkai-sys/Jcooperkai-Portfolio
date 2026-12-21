@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Site } from "../site";
 
 export const metadata: Metadata = { title: "Resume, Cooper Eckert", alternates: { canonical: "/resume" } };
 
@@ -40,92 +41,77 @@ const skills = [
 
 export default function Resume() {
   return (
-    <>
-      <div className="sky" aria-hidden="true">
-        <div className="sky-a" />
-        <div className="sky-b" />
-        <div className="sky-c" />
+    <Site>
+      <div className="resume-bar">
+        <h1>Resume</h1>
+        <p><a href="/assets/Cooper-Eckert-Resume.pdf" download>Download PDF</a></p>
       </div>
-      <div className="frame resume-frame">
-        <header className="top">
-          <a className="brand" href="/">jcooperkai</a>
+      <article className="paper">
+        <header>
+          <p className="paper-name">Cooper Eckert</p>
+          <p className="paper-contact">
+            Florida, USA · <a href="mailto:jcooperkai@gmail.com">jcooperkai@gmail.com</a> ·{" "}
+            <a href="https://jcooperkai.com/">jcooperkai.com</a> ·{" "}
+            <a href="https://github.com/jcooperkai-sys">github.com/jcooperkai-sys</a> ·{" "}
+            <a href="https://x.com/jcooperkai">x.com/jcooperkai</a>
+          </p>
         </header>
-        <main className="doc resume-wrap" id="main">
-          <div className="resume-bar">
-            <h1 className="label">Resume</h1>
-            <p className="doc-links">
-              <a className="link-button" href="/">Back home</a>
-              <a className="link-button" href="/assets/Cooper-Eckert-Resume.pdf" download>Download PDF</a>
-            </p>
-          </div>
-          <article className="paper">
-            <header>
-              <p className="paper-name">Cooper Eckert</p>
-              <p className="paper-contact">
-                Florida, USA · <a href="mailto:jcooperkai@gmail.com">jcooperkai@gmail.com</a> ·{" "}
-                <a href="https://jcooperkai.com/">jcooperkai.com</a> ·{" "}
-                <a href="https://github.com/jcooperkai-sys">github.com/jcooperkai-sys</a> ·{" "}
-                <a href="https://x.com/jcooperkai">x.com/jcooperkai</a>
+
+        <section>
+          <h2>Summary</h2>
+          <p>
+            Agentic engineer who goes by Cooper. Working with AI since 2022. I direct coding agents to build and run
+            production software, and I build machine learning systems from scratch: vision models, driving planners,
+            an operating system and a database engine.
+          </p>
+        </section>
+
+        <section>
+          <h2>Experience</h2>
+          {experience.map((job) => (
+            <div className="paper-item" key={job.company}>
+              <p className="paper-line">
+                <strong>{job.role}</strong>
+                <span>{job.when}</span>
               </p>
-            </header>
-
-            <section>
-              <h2>Summary</h2>
-              <p>
-                Agentic engineer who goes by Cooper. Working with AI since 2022. I direct coding agents to build and run
-                production software, and I build machine learning systems from scratch: vision models, driving planners,
-                an operating system and a database engine.
+              <p className="paper-line paper-sub">
+                <span>{job.company}</span>
+                <span>{job.where}</span>
               </p>
-            </section>
-
-            <section>
-              <h2>Experience</h2>
-              {experience.map((job) => (
-                <div className="paper-item" key={job.company}>
-                  <p className="paper-line">
-                    <strong>{job.role}</strong>
-                    <span>{job.when}</span>
-                  </p>
-                  <p className="paper-line paper-sub">
-                    <span>{job.company}</span>
-                    <span>{job.where}</span>
-                  </p>
-                  <ul>
-                    {job.points.map((point) => (
-                      <li key={point}>{point}</li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </section>
-
-            <section>
-              <h2>Projects</h2>
-              {projects.map((project) => (
-                <div className="paper-item" key={project.name}>
-                  <p className="paper-line">
-                    <strong>{project.name}</strong>
-                    <span>{project.stack}</span>
-                  </p>
-                  <p>{project.text}</p>
-                </div>
-              ))}
-            </section>
-
-            <section>
-              <h2>Technical skills</h2>
-              <dl className="paper-skills">
-                {skills.map((skill) => (
-                  <div key={skill.area}>
-                    <dt>{skill.area}</dt>
-                    <dd>{skill.items}</dd>
-                  </div>
+              <ul>
+                {job.points.map((point) => (
+                  <li key={point}>{point}</li>
                 ))}
-              </dl>
-            </section>
-          </article>
-        </main>
-      </div>
-    </>
+              </ul>
+            </div>
+          ))}
+        </section>
+
+        <section>
+          <h2>Projects</h2>
+          {projects.map((project) => (
+            <div className="paper-item" key={project.name}>
+              <p className="paper-line">
+                <strong>{project.name}</strong>
+                <span>{project.stack}</span>
+              </p>
+              <p>{project.text}</p>
+            </div>
+          ))}
+        </section>
+
+        <section>
+          <h2>Technical skills</h2>
+          <dl className="paper-skills">
+            {skills.map((skill) => (
+              <div key={skill.area}>
+                <dt>{skill.area}</dt>
+                <dd>{skill.items}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      </article>
+    </Site>
   );
 }
