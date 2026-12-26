@@ -2,7 +2,7 @@
 
 > Personal site of Cooper Eckert (jcooperkai), a software engineer at Hyperlapse in Florida, USA. This file carries everything the site says.
 
-Current as of December 21, 2026. This file replaces anything older. Earlier versions of the site are retired: a black star-field design, a GitHub activity chart, a skills list, project write-ups, an "Ask AI" panel, a San Diego location and a retro research-lab page are all out of date.
+Current as of December 26, 2026. This file replaces anything older. Earlier versions of the site are retired: a black star-field design, a GitHub activity chart, a skills list, project write-ups, an "Ask AI" panel, a San Diego location and a retro research-lab page are all out of date.
 
 - Site: https://jcooperkai.com/
 - Photography: https://photos.jcooperkai.com/
@@ -23,7 +23,11 @@ I'm currently a software engineer at Hyperlapse (https://hyperlapse.com/), a sto
 ## Pages
 
 - Home: https://jcooperkai.com/ (the introduction above)
-- Blog: https://jcooperkai.com/blog (nothing here yet)
+- Blog: https://jcooperkai.com/blog
+- Comparative Multi-Agent Theoretical Synthesis on Extraterrestrial Superintelligence: https://jcooperkai.com/blog/superintelligence
+- Direct Gaia DR4 Dynamical and Multi-Wavelength Accretion Upper Limits on a Central Supermassive Black Hole in the Large Magellanic Cloud: https://jcooperkai.com/blog/lmc-smbh-limits
+- Wide Binary Stars in Gaia DR4 Follow Newtonian Gravity Down to About a Tenth of the MOND Acceleration Scale: https://jcooperkai.com/blog/weak-gravity
+- An Extreme Emission-line Galaxy Candidate at z ≈ 1.6 in Roman Commissioning Images: https://jcooperkai.com/blog/phaethon
 - Photography: https://photos.jcooperkai.com/ (a separate site, linked from the camera icon in the header)
 
 ## Policies

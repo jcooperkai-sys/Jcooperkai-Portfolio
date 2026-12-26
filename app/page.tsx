@@ -1,3 +1,4 @@
+import { papers } from "./blog/papers";
 import { Site } from "./site";
 
 export default function Home() {
@@ -14,6 +15,22 @@ export default function Home() {
           <a className="accent" href="https://hyperlapse.com/" rel="noopener noreferrer">Hyperlapse</a>.
         </p>
       </div>
+      <section className="pinned" aria-labelledby="pinned-heading">
+        <div className="pinned-heading">
+          <h2 id="pinned-heading">Pinned posts</h2>
+          <a className="accent" href="/blog">See more</a>
+        </div>
+        <ul className="pinned-grid">
+          {papers.filter((paper) => paper.pinnedTitle).map(({ slug, pinnedTitle, field }) => (
+            <li key={slug}>
+              <a href={`/blog/${slug}`}>
+                <span className="meta">{field}</span>
+                <span>{pinnedTitle}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
     </Site>
   );
 }
