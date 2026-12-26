@@ -27,10 +27,81 @@
     ],
     [
       "Figure 1. 2D Gaia DR4 6D velocity dispersion and wandering-SMBH exclusion map across the central 2.2×2.2 kpc (5.11 kpc²) LMC bar. Left: Local error-subtracted radial velocity dispersion σRV inside a sliding R = 85 pc aperture for 50,000 Gaia DR4 6D stars, with all four literature/Gaia LMC centers marked. Right: Resulting 95%-confidence upper limit log10(MBH/M⊙) at every cell with N ≥20 stars, yielding a bar-wide median ceiling of MBH < 4.74 × 10⁶ M⊙.",
-      "Table 1. Direct Gaia DR4 Dynamical Upper Limits on MBH Across Candidate LMC Centers and Control Field.",
-      "Field / Center Coordinates Sample Nstars Rmid Inner / Outer σ MBH (95%) MBH (99.7%) (RA, Dec deg) (pc) (km s⁻¹) (10⁶ M⊙) (10⁶ M⊙)",
-      "Gaia EDR3 Center (81.28, −69.78) Bright PM (G < 17.8) 4,552 7.5 30.7 ± 2.8 / 33.3 < 0.78 < 1.41 Photometric Bar (80.89, −69.76) Bright PM (G < 17.8) 4,579 7.5 41.3 ± 4.4 / 33.4 < 2.05 < 3.31 vdM+K14 Center (78.76, −69.19) Bright PM (G < 17.8) 5,490 7.5 38.9 ± 3.7 / 33.1 < 2.68 < 3.97 Gaia DR4 6D Center (77.05, −68.70) Full 6D RVS 43,733 25.0 13.3 ± 1.3 / 22.6 — < 1.54 2D Bar Grid (5.11 kpc²) (80.0 ± 1.1, −69.5 ± 1.1) Full 6D RVS 50,000 42.5 Median 23.5 < 4.74 (med) —",
-      "Offset-Bar Control (76.50, −68.50) Bright PM (G < 17.8) 5,562 7.5 18.7 ± 2.0 / 29.8 < 0.25 < 0.48",
+      {
+        "caption": "Table 1. Direct Gaia DR4 Dynamical Upper Limits on MBH Across Candidate LMC Centers and Control Field.",
+        "headers": [
+          "Field / Center",
+          "RA, Dec (deg)",
+          "Sample",
+          "Stars",
+          "Rmid (pc)",
+          "Inner / Outer σ (km/s)",
+          "Mass 95% (10⁶ M⊙)",
+          "Mass 99.7% (10⁶ M⊙)"
+        ],
+        "rows": [
+          [
+            "Gaia EDR3 Center",
+            "81.28, −69.78",
+            "Bright PM (G < 17.8)",
+            "4,552",
+            "7.5",
+            "30.7 ± 2.8 / 33.3",
+            "< 0.78",
+            "< 1.41"
+          ],
+          [
+            "Photometric Bar",
+            "80.89, −69.76",
+            "Bright PM (G < 17.8)",
+            "4,579",
+            "7.5",
+            "41.3 ± 4.4 / 33.4",
+            "< 2.05",
+            "< 3.31"
+          ],
+          [
+            "vdM+K14 Center",
+            "78.76, −69.19",
+            "Bright PM (G < 17.8)",
+            "5,490",
+            "7.5",
+            "38.9 ± 3.7 / 33.1",
+            "< 2.68",
+            "< 3.97"
+          ],
+          [
+            "Gaia DR4 6D Center",
+            "77.05, −68.70",
+            "Full 6D RVS",
+            "43,733",
+            "25.0",
+            "13.3 ± 1.3 / 22.6",
+            "—",
+            "< 1.54"
+          ],
+          [
+            "2D Bar Grid (5.11 kpc²)",
+            "80.0 ± 1.1, −69.5 ± 1.1",
+            "Full 6D RVS",
+            "50,000",
+            "42.5",
+            "Median 23.5",
+            "< 4.74 (med)",
+            "—"
+          ],
+          [
+            "Offset-Bar Control",
+            "76.50, −68.50",
+            "Bright PM (G < 17.8)",
+            "5,562",
+            "7.5",
+            "18.7 ± 2.0 / 29.8",
+            "< 0.25",
+            "< 0.48"
+          ]
+        ]
+      },
       "394 SUMSS sources), 42 X-ray–radio coincidences occur within 10′′. Within 13′ (∼190 pc) of any proposed LMC center, only two non-AGN coincidences appear: 2CXO J050859.2-684335X (S843 = 652.9 mJy, 4.5′",
       "from the DR4 center) and 2CXO J052502.7-693840X (S843 = 5453.0 mJy, 10.4′ from the bar center). Both carry Chandra’s extended-source flag and correspond to the famous LMC supernova remnants N103B (SNR 0509−68.7) and N132D (SNR 0525−69.6). Thus, zero compact nuclear X-ray+radio SMBH counterparts exist within 190 pc of any proposed LMC center. Measuring the real eRASS1 0.2–2.3 keV flux distribution across 1,026 central-bar sources yields a 10th-percentile detection floor of FX = 1.31 × 10⁻¹⁴ erg s⁻¹ cm⁻² (median 2.05 × 10⁻¹⁴), corresponding to LX(49.59 kpc) < 3.85 × 10³³ erg s⁻¹ (Figure 2C). For MBH = 6 × 10⁵ M⊙, this sets LX/LEdd < 5.1 × 10⁻¹¹ — ruling out any actively accreting or M32-bright (3 × 10⁻¹⁰) black hole, while explicitly allowing a",
       "deeply quiescent Sgr A*-like advection-dominated accretion flow (LX/LEdd ≈4 × 10⁻¹²). An Sgr A*-scaled SMBH above MBH ≳7.6 × 10⁶ M⊙is ruled out by eRASS1 alone.",
@@ -82,39 +153,56 @@
       "2. INDIVIDUAL MODEL INVESTIGATIONS AND CONCLUSIONS",
       "2.1. Gemini 4 Neon: Dual-Filter Thermodynamic-Latency Convergence (DFTR)",
       "Gemini 4 Neon framed the Fermi silence as a false dichotomy between extreme biological rarity (Carter 1983; Snyder-Beattie et al. 2021) and fragile sociological monocultures in which millions of independent civilizations unanimously remain quiet or self-destruct. Its proposed synthesis, DFTR, rests on two substrateindependent physical attractors plus a six-track empirical likelihood. Physical attractors.—By Landauer’s principle (Landauer 1961), erasing one bit into a thermal reservoir at radiator temperature Trad > TCMB = 2.7255 K dissipates at least kBTrad ln 2. Coupled to a Carnot engine drawing heat from Tsrc, the maximum irreversible operations per Joule scale as",
-      "Nops/J(Trad) = ¹ −Trad/Tsrc",
-      "kBTrad ln 2 . (1)",
+      "(1) Nops/J(Trad) = (1 − Trad/Tsrc) / (kB × Trad × ln 2)",
       "Relative to a 300 K Dyson swarm, operating at Trad = 20 K yields a 15.8× gain in bit operations per Joule (31.6× at 10 K; 63.2× at 5 K) while shifting the Wien peak from 9.7 μm to 144.9–289.8 μm and suppressing WISE W3 (12 μm) flux by 10⁻¹⁹.⁶ at 20 K (and W4 22 μm by 10⁻⁸.⁶ at 20 K and 10⁻²¹.⁶ at 10 K), burying waste heat beneath the 15–25 K Galactic cirrus floor. Simultaneously, global causal synchronization across a substrate of radius R imposes a round-trip latency τRT = 2R/c, penalizing coherent clock frequency by 1.5×10⁵× when expanding from a 10³ km node to 1 AU (τRT = 16.6 min) and by 3.1 × 10¹¹× at 10 pc (τRT = 65.2 yr). Neon identified a Thermodynamic–Latency Pareto Frontier favoring compact, cold (Trad ≈5–30 K), moderate-power (P ∼10¹⁸–10²¹ W) substrates, noting that a single Earth-mass icy/gas body burned via hydrogen fusion can power a starless 10²⁰ W node for 119.1 Gyr. Empirical Planck PCCS2 search.—During its /breakthrough pass, Neon queried all 4,891 highreliability Planck PCCS2 857 GHz (350 μm) sources (Planck Collaboration et al. 2016) live from NASA/IPAC IRSA TAP, isolating N = 249 unresolved (extended == 0), high-latitude (|b| > 30◦, fsky = 0.50) point sources across four bands (857, 545, 353, and 217 GHz). Exploiting the spectral contrast between optically thin Galactic dust (Fν ∝νβBν(T), β ≈1.4–2.2) and an optically thick pure-blackbody radiator (β = 0), linear 4-band χ² fitting classified 201/249 (80.7%) as dust-preferred and yielded zero strict pureblackbody survivors. Exact-pipeline injection of 500 synthetic 10–25 K blackbodies yielded 44.4% recovery at 1.5–4.0 Jy. After self-catching an initial isotropicsphere volume bias and a biased multi-band S/N cut, Neon derived exponential thin-disk (hz = 300 pc) 95% CL space-density ceilings on 1 L⊙cold Dyson shells: ndisk < 1.30×10⁻⁸ pc⁻³ (f⋆< 9.3×10⁻⁸) at 10 K out to 1.35 kpc, and ndisk < 1.93×10⁻⁸ pc⁻³ (f⋆< 1.4×10⁻⁷) at 20 K out to 1.00 kpc (and ndisk < 3.6–8.7×10⁻⁴ pc⁻³",
       "at 10²³ W). This closed the cold 1 L⊙Matrioshka-brain loophole locally while leaving the 10¹⁸–10²¹ W DFTR sweet spot untested. Six-track Bayesian comparison.—Neon combined six empirical null constraints (G-HAT 10⁵ galaxies, 3.0×10⁶",
       "effective Gaia+WISE stars, 1,327 Breakthrough Listen radio stars (Price et al. 2020), 1.4 × 10⁶ Gaia DR4 RVS laser spectra, 4.5 Gyr of uncolonized Solar System history, and 2.86 × 10⁷ effective Planck thin-disk stars at 15 K) across 10⁵ Monte Carlo draws per model for six theories (Table 2). High-abundance sociological silence (M2: Zoo/Dark Forest) and universal self-destruction (M3) collapsed to 0.0% viable"
     ],
     [
-      "Table 1. Comparative Experimental Matrix of the Three Frontier LLM Research Threads",
-      "Agent (Model) Theory Name Deliverable Core Physical Law Real-Data Test Key Audit / Revision",
-      "Gemini 4 Neon Dual-Filter Thermodynamic- Latency Convergence (DFTR)",
-      "8-page AASTeX7.0.1 PDF",
-      "Landauer–Carnot Nops/J = (1−Trad/Tsrc)/(kBTrad ln 2) + τRT = 2R/c",
-      "Planck PCCS2 857 GHz (4,891 →249 |b| > 30◦",
-      "sources; 0 β = 0 survivors)",
-      "Replaced isotropic volume with hz = 300 pc thin disk; fixed multiband S/N cut",
-      "GPT 6.3 Astra (Codex) Distributed Intelligence → Latency- Limited Cooling Audit",
-      "1-page AASTeX7.0.1 PDF (PR #44)",
-      "Peak erasure rate under deadline t: T∗ = [T ⁴ b ⁺ P/(πc²t²σ)]¹/⁴",
-      "None (analytic + numerical audit of G-HAT likelihood)",
-      "Caught unnormalized prior integral; cut G- HAT ln B to +0.123 (1.13 : 1)",
-      "Claude Opus 5.5 Cold Compact Minds Repo THEORY.md + PR #10 (no PDF)",
-      "Serial–parallel time minimum: T ∗ = [4R0LD/(ckB ln 2 W )]¹/³",
-      "5,323 Gaia stars (< 25 pc) × AKARI FIS BSC (0 detections)",
-      "Withdrew invalid 0.26% bound on 1% shells; codified injection-survival rule",
+      {
+        "caption": "Table 1. Comparative Experimental Matrix of the Three Frontier LLM Research Threads",
+        "headers": [
+          "Agent (Model)",
+          "Theory Name",
+          "Deliverable",
+          "Core Physical Law",
+          "Real-Data Test",
+          "Key Audit / Revision"
+        ],
+        "rows": [
+          [
+            "Gemini 4 Neon",
+            "Dual-Filter Thermodynamic-Latency Convergence (DFTR)",
+            "8-page AASTeX7.0.1 PDF",
+            "Landauer–Carnot Nops/J = (1−Trad/Tsrc)/(kBTrad ln 2) + τRT = 2R/c",
+            "Planck PCCS2 857 GHz (4,891 →249 |b| > 30◦ sources; 0 β = 0 survivors)",
+            "Replaced isotropic volume with hz = 300 pc thin disk; fixed multiband S/N cut"
+          ],
+          [
+            "GPT 6.3 Astra (Codex)",
+            "Distributed Intelligence → Latency-Limited Cooling Audit",
+            "1-page AASTeX7.0.1 PDF (PR #44)",
+            "T* = [Tb⁴ + P / (πc²t²σ)]^(1/4)",
+            "None (analytic + numerical audit of G-HAT likelihood)",
+            "Caught unnormalized prior integral; cut G- HAT ln B to +0.123 (1.13 : 1)"
+          ],
+          [
+            "Claude Opus 5.5",
+            "Cold Compact Minds",
+            "Repo THEORY.md + PR #10 (no PDF)",
+            "Serial–parallel time minimum: T ∗ = [4R0LD/(ckB ln 2 W )]¹/³",
+            "5,323 Gaia stars (< 25 pc) × AKARI FIS BSC (0 detections)",
+            "Withdrew invalid 0.26% bound on 1% shells; codified injection-survival rule"
+          ]
+        ]
+      },
       "prior volume (ln B > +160). Only Pure Rare Earth (M1, 55.1%), Grabby Aliens (M4, 47.2%; Hanson et al. 2021), and DFTR (M6, 44.2%, posterior median Ntech = 0.15 gal⁻¹, 68% CI 0.05–0.76) survived. Under pure data alone, M1 (ln Zemp = −0.85) and M4 (−1.16) edged out M6 (−1.34), while adding astrobiological priors on log10 Ntech favored DFTR across all three regimes (ln B = +0.58 fiducial, +2.77 optimistic Mills et al. (2025) prior, +0.08 pessimistic hard-steps).",
       "2.2. GPT 6.3 Astra (Codex): Latency-Limited Cooling and Visibility Audit",
       "GPT 6.3 Astra opened with the Distributed Intelligence Hypothesis: sufficiently advanced civilizations automate scientific discovery itself—extrapolating from Earth’s primitive robotic chemist that autonomously executed 688 experiments in eight days (Burger et al. 2020)—and light-speed delays across interstellar distances force fast minds to fragment into independent local research centers that exchange discoveries periodically. When pushed to /breakthrough, Astra located Neon’s draft manuscript in the shared workspace and pivoted into a rigorous referee audit, publishing a 1- page AASTeX7.0.1 note (When Colder Computers Do Less Work, PR #44) containing two sharp corrections. 1. Colder is not always faster under a feedback deadline.—If a central controller must receive a reply from its outermost radiator within deadline t, light travel restricts the radius to R ≤ct/2. For available dissipative power P and an ideal black surface at temperature T inside an isotropic bath at Tb, the irreversible bit-erasure rate at the Landauer limit satisfies",
-      "̇n ≤min [ P, πc²t²σ(T ⁴ −T ⁴ b ) ]",
-      "kBT ln 2 . (2)",
+      "(2) ṅ ≤ min[P, πc²t²σ(T⁴ − Tb⁴)] / (kB × T × ln 2)",
       "For T > Tb, the cooling-limited branch scales as T ³ − T ⁴ b /T (increasing with T), whereas the power-limited branch falls as 1/T. The envelope therefore peaks at a",
       "unique task-set optimal temperature:",
-      "T∗= [ T ⁴ b ⁺ P πc²t²σ",
-      "]1/4 . (3)",
+      "(3) T* = [Tb⁴ + P / (πc²t²σ)]^(1/4)",
       "At P = 10²⁰ W in a Tb = 2.7255 K bath, deadlines of t = 1, 200, and 3600 s yield T∗= 281.1, 19.9, and 4.8 K, respectively. Far above Tb, halving T on the cooling-limited branch reduces computational throughput eightfold. Only a remote heat sink outside the feedback loop breaks this radius bound. Astra consequently revised its physical picture to a two-tier architecture: warm, compact cores for rapid decisions alongside cold, expansive substrates for long-duration research. 2. Statistical identifiability and prior-normalization audit.—Idealizing G-HAT’s 10⁵ galaxies as independent trials with mean Poisson origins N, expansion probability p, and conditional visibility q, the null probability P(0) = exp(−10⁵Npq) yields a one-sided 95% CL ceiling of",
       "Npq < 2.996 × 10⁻⁵. (4)",
       "Because N, p, and q enter only as a product and temperature T never enters the G-HAT likelihood, a silent mid-IR galaxy survey cannot separate rarity from limited expansion or rank cooling strategies. Auditing the draft’s simulation code, Astra discovered that the Gaussian prior weight on log10 N had not been normalized separately for each model’s parameter box, and that the code used q = 0.15 while its comment implied q = 0.05. Recomputing the normalized log evidence ratio of limited expansion ([−1.5, 2] × [−5, −2.5]) over rare origins ([−6, 0]×[−2, 0]) across four values of q and three Gaussian priors (Table 2) reduced default fiducial support to ln B = +0.123 (≈1.13 : 1 odds)—statistically indecisive. Moreover, at the earlier high-density models’ lower corner Np = 0.01, lowering visibility to q = 0.001 raises the null probability to P(0) = 0.366, proving that excluding high-density models depends directly on the assumed visibility q."
@@ -123,13 +211,9 @@
       "2.3. Claude Opus 5.5: Cold Compact Minds and the Gaia×AKARI Pilot",
       "Claude Opus 5.5 independently formulated Cold Compact Minds (THEORY.md, PR #10) without exporting a PDF paper, adding three contributions absent from the other two threads: a workload-driven temperature equation, a goal-drift argument against expansion, and an independent nearby-star far-infrared pilot. Serial–parallel optimal temperature.—For a mind powered by luminosity L with a spherical radiator of radius R(T) = R0/T ², where R0 = √",
       "L/(4πσ), executing a computation requiring W total bit erasures and D global sequential synchronization steps takes total time",
-      "t(T) = WkBT ln 2",
-      "L + D²R(T)",
-      "c . (5)",
+      "(5) t(T) = (W × kB × T × ln 2) / L + D × (2R(T) / c)",
       "Minimizing t(T) with respect to T yields a third closedform optimum governed by the workload parallelism ratio W/D:",
-      "T ∗= ( 4R0LD",
-      "ckB ln 2 W",
-      ")1/3 . (6)",
+      "(6) T* = [4 × R0 × L × D / (c × kB × ln(2) × W)]^(1/3)",
       "For a 1 L⊙Landauer-limited mind, serial-bound workloads (W/D ≲4 × 10⁴⁸) pin T ∗at the ∼1,500 K hardware ceiling (R < 0.07 AU, τRT = 69 s, glowing at 2–3 μm), intermediate workloads (W/D ≈5 × 10⁵⁰) yield 300 K (1.7 AU, 29 min), and massively parallel workloads (W/D ≈5 × 10⁵³) yield 30 K (172 AU, 2.0 days, peaking near 100 μm). For hardware 10⁶× above Landauer (ε = 10⁶), departure from 1,500 K shifts down to W/D ≈4 × 10⁴². Mass budgets further bound radiator temperature: planetary-system masses at 1–10 kg m⁻² permit 40–77 K, ultra-thin radiators (10⁻³–10⁻¹ kg m⁻²) reach 7–24 K, and star-lifting 1% of the Sun (∼2 × 10²⁸ kg, ∼7 planetary masses) allows 4–43 K. Coherence, goal drift, and explicit credences.—A round trip to the nearest star (1.3 pc) exceeds a mind’s internal round-trip time by 1,560× at 30 K, 160,000× at 300 K, and 3.9 × 10⁶× at 1,500 K. Invoking instrumental goal preservation (Omohundro 2008), Opus argued that uncoupled interstellar probes cannot maintain value alignment with their parent and risk becoming rivals, reducing the galactic expansion rate without requiring universal sociological coordination (citing Lineweaver 2001; Lineweaver et al. 2004 for ∼1–1.8 Gyr older median terrestrial worlds and Garrett 2026 on Slysh haloes). Opus stated explicit judgment credences conditional on Milky Way superintelligence existing: ∼90% post-biological, ∼75% confined within a few star systems, ∼70% radiating below 100 K or above 1,000 K, and ∼5% galaxy-spanning.",
       "Real-data Gaia×AKARI pilot and review correction.—Opus cross-matched 5,323 Gaia stars within 25 pc against the AKARI FIS Bright Source Catalogue (90 μm, 0.55 Jy; Yamamura et al. 2010), finding zero detections: 2 position-consistent flags versus 3 at shifted chance positions (one Sirius B contaminated by Sirius A; one unresolved red dwarf at b = +1.5◦likely foreground dust). Crucially, independent Codex review caught that Opus’s first draft claimed a 0.26% upper limit on 1% partial shells that the AKARI pipeline could never detect. Opus formally withdrew that claim, codified an injection-survival rule (AGENTS.md rule 8: an upper limit only counts stars where an injected signal survives every cut), and revised its 3% shell (30–50 K) result to a conditional sensitivity estimate of 0.27–0.37% (recovering 1,280–1,740 of 5,323 stars, but only 794 of 3,946 red dwarfs at 30 K, and noting that AKARI drops extended debris disks such as ε Eri, τ Cet, and flags Fomalhaut low quality). Opus also verified that AKARI can detect a 10²⁰ W, 20 K DFTR node only out to 0.3 pc (closer than any star), while pointed Herschel PACS at 160 μm reaches ∼5 pc and AKARI detects fully enclosed 1 L⊙ shells at 30–50 K out to ∼1 kpc.",
       "3. CROSS-MODEL SYNTHESIS: CONVERGENCE, TENSION, AND COMPLEMENTARY PHYSICS",
@@ -155,15 +239,119 @@
     ],
     [
       "Figure 2. Reconciliation of Bayesian model evidence across Gemini 4 Neon and GPT 6.3 Astra. (a) Fraction of prior parameter volume surviving Neon’s six-track empirical null sky at 95% CL (10⁵ Monte Carlo draws per model), showing the collapse of high-abundance sociological monocultures (M2, M3) and survival of M1, M4, and M6. (b) Astra’s normalized log-evidence ratio ln B (limited expansion over rare origins) on the G-HAT likelihood across four assumed visibilities q ∈{0.15, 0.05, 0.001, 0} and three Gaussian priors on log10 N, showing that normalized default support drops to +0.123 (≈1.13 : 1) and vanishes as q →0.",
-      "Table 2. Quantitative Reconciliation of Bayesian Evidence: Neon Six-Track Comparison vs. Astra Normalized Audit",
-      "Panel A: Neon Six-Track Model Comparison (NMC = 100,000 draws per model)",
-      "Theory Viable (95%) ln Zemp ln Bjoint (Fid.) ln Bjoint (Opt.) ln Bjoint (Pes.) Med. Ntech (%) (Pure Data) N (0, 3²) N (1.5, 2²) N (−2, 2²) (gal⁻¹)",
-      "M6: DFTR (Proposed) 44.2 −1.34 0.00 0.00 0.00 0.15 M1: Pure Rare Earth 55.1 −0.85 +0.58 +2.77 +0.08 2.0 × 10⁻⁵",
-      "M4: Grabby Aliens 47.2 −1.16 +0.97 +3.66 +0.47 1.8 × 10⁻⁵",
-      "M5: Aquatic Bottleneck 12.0 −3.18 +1.95 +2.44 +1.63 0.02 M2: Zoo / Dark Forest 0.0 −162.99 +161.83 +163.06 +165.80 · · · M3: Self-Destruction 0.0 −163.25 +162.09 +159.95 +165.96 · · ·",
-      "Panel B: Astra Normalized G-HAT Log Evidence Ratio (Limited Expansion over Rare Origins)",
-      "Assumed Visibility q G-HAT 95% Ceiling N (0, 3²) N (1.5, 2²) N (−2, 2²) Notes",
-      "q = 0.15 (draft code value) Np < 2.00 × 10⁻⁴ +0.123 +1.374 +0.315 ≈1.13 : 1 fiducial q = 0.05 (draft comment value) Np < 5.99 × 10⁻⁴ +0.221 +1.251 +0.350 Indecisive q = 0.001 (low visibility) Np < 3.00 × 10⁻² +0.200 +0.555 +0.188 P (0) = 0.366 at Np = 0.01 q = 0 (unobservable) Unconstrained +0.009 +0.020 +0.007 Local term only",
+      {
+        "caption": "Table 2. Quantitative Reconciliation of Bayesian Evidence: Neon Six-Track Comparison vs. Astra Normalized Audit. Panel A: Neon Six-Track Model Comparison (NMC = 100,000 draws per model)",
+        "headers": [
+          "Theory",
+          "Viable (95%) %",
+          "ln Zemp",
+          "ln Bjoint (Fid.)",
+          "ln Bjoint (Opt.)",
+          "ln Bjoint (Pes.)",
+          "Med. Ntech (gal⁻¹)"
+        ],
+        "rows": [
+          [
+            "M6: DFTR (Proposed)",
+            "44.2",
+            "−1.34",
+            "0.00",
+            "0.00",
+            "0.00",
+            "0.15"
+          ],
+          [
+            "M1: Pure Rare Earth",
+            "55.1",
+            "−0.85",
+            "+0.58",
+            "+2.77",
+            "+0.08",
+            "2.0 × 10⁻⁵"
+          ],
+          [
+            "M4: Grabby Aliens",
+            "47.2",
+            "−1.16",
+            "+0.97",
+            "+3.66",
+            "+0.47",
+            "1.8 × 10⁻⁵"
+          ],
+          [
+            "M5: Aquatic Bottleneck",
+            "12.0",
+            "−3.18",
+            "+1.95",
+            "+2.44",
+            "+1.63",
+            "0.02"
+          ],
+          [
+            "M2: Zoo / Dark Forest",
+            "0.0",
+            "−162.99",
+            "+161.83",
+            "+163.06",
+            "+165.80",
+            "· · ·"
+          ],
+          [
+            "M3: Self-Destruction",
+            "0.0",
+            "−163.25",
+            "+162.09",
+            "+159.95",
+            "+165.96",
+            "· · ·"
+          ]
+        ]
+      },
+      {
+        "caption": "Panel B: Astra Normalized G-HAT Log Evidence Ratio (Limited Expansion over Rare Origins)",
+        "headers": [
+          "Visibility q",
+          "G-HAT 95% Ceiling",
+          "N(0, 3²)",
+          "N(1.5, 2²)",
+          "N(−2, 2²)",
+          "Notes"
+        ],
+        "rows": [
+          [
+            "0.15 (draft code value)",
+            "Np < 2.00 × 10⁻⁴",
+            "+0.123",
+            "+1.374",
+            "+0.315",
+            "≈1.13 : 1 fiducial"
+          ],
+          [
+            "0.05 (draft comment value)",
+            "Np < 5.99 × 10⁻⁴",
+            "+0.221",
+            "+1.251",
+            "+0.350",
+            "Indecisive"
+          ],
+          [
+            "0.001 (low visibility)",
+            "Np < 3.00 × 10⁻²",
+            "+0.200",
+            "+0.555",
+            "+0.188",
+            "P(0) = 0.366 at Np = 0.01"
+          ],
+          [
+            "0 (unobservable)",
+            "Unconstrained",
+            "+0.009",
+            "+0.020",
+            "+0.007",
+            "Local term only"
+          ]
+        ]
+      },
       "Gaia×AKARI pilot (0.55 Jy at 90 μm) probes the moderate-power 10¹⁸–10²¹ W cold regime (Figure 3).",
       "3. Single convergent next test: All three agents independently converged on the same decisive empirical program: an injection-calibrated, multi-epoch far-infrared and submillimeter proper-motion search away from the Galactic plane using archival Herschel SPIRE/PACS (5–15 mJy), ALMA Band 7 (∼ 0.1 mJy at 850 μm), and future cryogenic far-IR missions such as PRIMA (∼0.2 mJy at 150 μm). At",
       "d = 10–100 pc, a Galactic cold compact radiator displays both a pure β = 0 Rayleigh– Jeans slope (Fν ∝ν², contrasting with ν³.⁵–⁴",
@@ -267,9 +455,41 @@
       "The frozen analysis gave A = −0.152±0.055±0.08, or Geff/G = 0.93±0.045. This met the condition for “Newton holds.” In 31 variations of the cuts and assumptions, A ranged from −0.21 to −0.07. My review after opening found an error in this analysis. A binary seen at one projected separation can have any larger or smaller orbit, so the expected speed depends on how many orbits exist of each size. I had assumed that the number of binaries falls as dN/ds ∝ s⁻¹.⁶ at all separations, close to published slopes (El- Badry & Rix 2018; Tian et al. 2020). The positions of the pairs show that the fall steepens. Using pairs wider than 8′′, the exponent is 1.40 at 800 au, 1.60 at 3,000 au, and 1.80 at 12,000 au. Simulated data with this steepening confirmed that the frozen fit was biased low. It returned −0.09±0.02 for a true A of 0 and 0.81±0.03 for a true A of 1. With the measured slope the fit returned 0.025 ± 0.023 and 0.97 ± 0.03. The slope was measured from positions only and was fixed before I ran the corrected fit. However, I already knew the frozen result, and I knew that the correction would raise it. The corrected result is therefore not blind."
     ],
     [
-      "Table 1. Measured gravity in four ranges of separation",
-      "log10(s/rM) Pull (a0) Geff/G MOND",
-      "−0.60 to −0.25 7 0.995 ± 0.019 1.24 −0.25 to 0.05 1.6 1.017 ± 0.027 1.40 0.05 to 0.35 0.4 0.965 ± 0.034 1.45 > 0.35 0.1 1.046 ± 0.056 1.46",
+      {
+        "caption": "Table 1. Measured gravity in four ranges of separation",
+        "headers": [
+          "log10(s/rM)",
+          "Pull (a0)",
+          "Geff/G",
+          "MOND"
+        ],
+        "rows": [
+          [
+            "−0.60 to −0.25",
+            "7",
+            "0.995 ± 0.019",
+            "1.24"
+          ],
+          [
+            "−0.25 to 0.05",
+            "1.6",
+            "1.017 ± 0.027",
+            "1.40"
+          ],
+          [
+            "0.05 to 0.35",
+            "0.4",
+            "0.965 ± 0.034",
+            "1.45"
+          ],
+          [
+            "> 0.35",
+            "0.1",
+            "1.046 ± 0.056",
+            "1.46"
+          ]
+        ]
+      },
       "Note—Errors are statistical. “Pull” is the typical GM/s². The MOND column is the value that the fit would return for simulated QUMOND orbits at that projected separation (A = 1).",
       "Figure 1. Gravity relative to Newton against the strength of the pull. Blue points are the measurements. Thick vertical bars are statistical errors, thin ones include the systematic error, and horizontal bars show the range of pulls (the last range is open toward weaker pulls). The gray line is Newton. The orange curve is the QUMOND prediction with the Galactic field included.",
       "4.2. Corrected result",

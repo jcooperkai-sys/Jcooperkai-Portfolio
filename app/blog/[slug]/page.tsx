@@ -37,6 +37,23 @@ export default async function Paper(props: Props) {
             <section key={index}>
               <h2>Page {index + 1}</h2>
               {blocks.map((text, i) => {
+                if (typeof text !== "string") {
+                  return (
+                    <div key={i} className="table-scroll" role="region" aria-label={text.caption} tabIndex={0}>
+                      <table>
+                        <caption>{text.caption}</caption>
+                        <thead><tr>{text.headers.map(h => <th key={h} scope="col">{h}</th>)}</tr></thead>
+                        <tbody>{text.rows.map(([label, ...cells]) => (
+                          <tr key={label}>
+                            <th scope="row">{label}</th>
+                            {cells.map((cell, col) => <td key={col}>{cell}</td>)}
+                          </tr>
+                        ))}</tbody>
+                      </table>
+                    </div>
+                  );
+                }
+                if (/^\d+\.\d+\. /.test(text)) return <h4 key={i}>{text}</h4>;
                 if (/^(ABSTRACT|REFERENCES|ACKNOWLEDGMENTS|[0-9]+\. [A-Z]{3})/.test(text)) {
                   return <h3 key={i}>{text}</h3>;
                 }

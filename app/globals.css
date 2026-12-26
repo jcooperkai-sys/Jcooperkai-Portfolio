@@ -124,3 +124,7 @@ h1 { font-size: 28px; line-height: 1.25; font-weight: 600; letter-spacing: -0.01
 .transcript summary { cursor: pointer; padding-block: 9px; }
 .transcript h3 { font-size: 17px; }
 .transcript p { margin-top: 1em; }
+.table-scroll { overflow-x: auto; margin-block: 20px; }
+.table-scroll table { border-collapse: collapse; font-size: 15px; text-align: left; overflow-wrap: normal; }
+.table-scroll caption { text-align: left; font-weight: 600; }
+.table-scroll th, .table-scroll td { padding: 10px; min-width: 9em; border-bottom: 1px solid var(--line); }

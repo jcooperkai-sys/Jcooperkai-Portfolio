@@ -110,6 +110,14 @@ test("the blog lists only approved papers in date order with full pages and arch
     const transcript = html.split('<details class="transcript">')[1].split("</details>")[0];
     assert.equal((transcript.match(/<section>/g) ?? []).length, pages);
     assert.match(transcript, /<h3>ABSTRACT<\/h3>/);
+    if (slug === "superintelligence") {
+      assert.ok(transcript.includes("D × (2R(T) / c)"));
+      assert.match(transcript, /<h4>2\.1\. Gemini/);
+    }
+    if (slug === "lmc-smbh-limits") {
+      assert.match(transcript, /<th scope="row">Gaia EDR3 Center<\/th><td>81.28, −69.78<\/td>/);
+      assert.equal((transcript.match(/scope="row"/g) ?? []).length, 6);
+    }
     assert.match(transcript, /Figure 1\./);
     assert.equal((html.match(/<img /g) ?? []).length, pages);
     for (let i = 1; i <= pages; i++) {
