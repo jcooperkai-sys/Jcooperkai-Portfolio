@@ -1,5 +1,5 @@
 import source from "../../public/privacy.txt?raw";
-import { pageMetadata } from "../seo";
+import { PageJsonLd, pageMetadata } from "../seo";
 import { TextPage } from "../text-page";
 
 export const metadata = pageMetadata({
@@ -9,5 +9,10 @@ export const metadata = pageMetadata({
 });
 
 export default function Privacy() {
-  return <TextPage source={source} plain="/privacy.txt" />;
+  return (
+    <>
+      <PageJsonLd name="Privacy and local files, Cooper Eckert" path="/privacy" />
+      <TextPage source={source} plain="/privacy.txt" />
+    </>
+  );
 }

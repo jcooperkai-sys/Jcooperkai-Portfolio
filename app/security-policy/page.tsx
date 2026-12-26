@@ -1,5 +1,5 @@
 import source from "../../public/security-policy.txt?raw";
-import { pageMetadata } from "../seo";
+import { PageJsonLd, pageMetadata } from "../seo";
 import { TextPage } from "../text-page";
 
 export const metadata = pageMetadata({
@@ -9,5 +9,10 @@ export const metadata = pageMetadata({
 });
 
 export default function SecurityPolicy() {
-  return <TextPage source={source} plain="/security-policy.txt" />;
+  return (
+    <>
+      <PageJsonLd name="Responsible disclosure, Cooper Eckert" path="/security-policy" />
+      <TextPage source={source} plain="/security-policy.txt" />
+    </>
+  );
 }

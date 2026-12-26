@@ -1,4 +1,4 @@
-import { pageMetadata } from "../seo";
+import { PageJsonLd, pageMetadata } from "../seo";
 import { Site } from "../site";
 import { paperDate, papers } from "./papers";
 
@@ -11,6 +11,7 @@ export const metadata = pageMetadata({
 export default function Blog() {
   return (
     <Site>
+      <PageJsonLd type="CollectionPage" name="Blog, Cooper Eckert" path="/blog" />
       <div className="prose">
         <h1>Blog</h1>
         <ul className="prose">

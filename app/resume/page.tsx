@@ -1,4 +1,4 @@
-import { pageMetadata } from "../seo";
+import { PageJsonLd, pageMetadata } from "../seo";
 import { Site } from "../site";
 
 export const metadata = pageMetadata({
@@ -46,6 +46,7 @@ const skills = [
 export default function Resume() {
   return (
     <Site>
+      <PageJsonLd name="Resume, Cooper Eckert" path="/resume" />
       <div className="resume-bar">
         <h1>Resume</h1>
         <p><a href="/assets/Cooper-Eckert-Resume.pdf" download>Download PDF</a></p>

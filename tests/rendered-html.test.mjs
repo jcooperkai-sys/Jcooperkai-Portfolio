@@ -160,7 +160,10 @@ test("every sitemap URL is live, canonical to itself and described on its own te
     pick(/<meta name="twitter:image" content="([^"]+)"/g);
     titles.add(pick(/<title>([^<]+)<\/title>/g));
     descriptions.add(pick(/<meta name="description" content="([^"]+)"/g));
-    for (const [, json] of html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)) JSON.parse(json);
+    const nodes = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)]
+      .slice(1)
+      .flatMap(([, json]) => { const data = JSON.parse(json); return data["@graph"] ?? [data]; });
+    assert.ok(nodes.some((node) => node.url === loc), `${loc}: no JSON-LD of its own`);
     assert.doesNotMatch(html, /agentic engineer|head of product|San Diego/i, loc);
   }
   assert.equal(titles.size, locs.length);

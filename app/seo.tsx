@@ -38,3 +38,17 @@ export function JsonLd({ data }: { data: object }) {
   const json = JSON.stringify({ "@context": "https://schema.org", ...data }).replace(/</g, "\\u003c");
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: json }} />;
 }
+
+export function PageJsonLd({ type = "WebPage", name, path }: { type?: string; name: string; path: string }) {
+  const url = ORIGIN + path;
+  const data = {
+    "@type": type,
+    "@id": `${url}#webpage`,
+    url,
+    name,
+    inLanguage: "en-US",
+    isPartOf: { "@id": WEBSITE_ID },
+    about: { "@id": PERSON_ID },
+  };
+  return <JsonLd data={data} />;
+}
