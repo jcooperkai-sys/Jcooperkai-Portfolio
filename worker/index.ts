@@ -269,6 +269,12 @@ const worker = {
       });
     }
 
+    if (url.hostname === "www.jcooperkai.com") {
+      return textResponse(url, "Moved permanently.", 301, {
+        Location: `https://jcooperkai.com${url.pathname}${url.search}`,
+      });
+    }
+
     if (BLOCKED_SOURCE_PATH.test(decodedPathname)) {
       return textResponse(url, "Not found.", 404);
     }

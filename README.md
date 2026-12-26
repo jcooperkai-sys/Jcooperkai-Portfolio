@@ -1,7 +1,7 @@
 # jcooperkai.com
 
-Personal site of Cooper Eckert (`jcooperkai`). A plain white page with black text: a short intro, an
-empty blog, and contact links.
+Personal site of Cooper Eckert (`jcooperkai`). A plain white page with black text: a short intro,
+a blog of astronomy papers, and contact links.
 
 ## Local preview
 
@@ -34,7 +34,9 @@ After editing `app/resume/page.tsx`, regenerate the PDF with the dev server runn
 
 - `app/site.tsx`: the shared header (JC logo, Blog, Contact, GitHub, X, ORCID, photography link) and footer
 - `app/page.tsx`: the landing page text
-- `app/blog/page.tsx`: the blog (empty for now)
+- `app/blog/`: the blog index, one page per paper, and `papers.ts`, which lists the papers
+- `app/seo.tsx`: page titles, descriptions, link-preview tags and the JSON-LD helper
+- `app/sitemap.ts`: builds `/sitemap.xml`. New papers are added from `papers.ts`; set the dates when a page changes
 - `app/resume/`, `app/privacy/`, `app/security-policy/`: the resume and policy pages (the policy pages render `public/*.txt`)
 - `app/logo.tsx`: the JC logo as inline SVG
 - `app/globals.css`: all styles
@@ -46,4 +48,4 @@ After editing `app/resume/page.tsx`, regenerate the PDF with the dev server runn
 ## Shipping
 
 Every change goes through a pull request. `main` is production (jcooperkai.com on Cloudflare,
-`npm run deploy`).
+`env -u CLOUDFLARE_API_TOKEN npm run deploy`). See `DEPLOY.md`.

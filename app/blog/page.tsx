@@ -1,12 +1,17 @@
-import type { Metadata } from "next";
+import { PageJsonLd, pageMetadata } from "../seo";
 import { Site } from "../site";
 import { paperDate, papers } from "./papers";
 
-export const metadata: Metadata = { title: "Blog, Cooper Eckert", alternates: { canonical: "/blog" } };
+export const metadata = pageMetadata({
+  title: "Blog, Cooper Eckert",
+  description: "Astronomy papers by Cooper Eckert on wide binary stars, the Large Magellanic Cloud, Roman Space Telescope images and extraterrestrial superintelligence.",
+  path: "/blog",
+});
 
 export default function Blog() {
   return (
     <Site>
+      <PageJsonLd type="CollectionPage" name="Blog, Cooper Eckert" path="/blog" />
       <div className="prose">
         <h1>Blog</h1>
         <ul className="prose">

@@ -1,16 +1,13 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
-
-const DESCRIPTION =
-  "Cooper Eckert (jcooperkai) is a software engineer at Hyperlapse in Florida, USA.";
+import { DESCRIPTION, JsonLd, NAME, ORIGIN, PERSON_ID, WEBSITE_ID } from "./seo";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://jcooperkai.com"),
-  title: "Cooper Eckert",
+  metadataBase: new URL(ORIGIN),
+  title: NAME,
   description: DESCRIPTION,
-  applicationName: "Cooper Eckert",
+  applicationName: NAME,
   authors: [{ name: "Cooper Eckert", url: "https://jcooperkai.com/" }],
-  alternates: { canonical: "/" },
   icons: {
     icon: [
       { url: "/favicon.ico?v=3", sizes: "any" },
@@ -21,50 +18,26 @@ export const metadata: Metadata = {
     ],
     apple: { url: "/assets/apple-touch-icon.png", sizes: "180x180" },
   },
-  openGraph: {
-    type: "website",
-    title: "Cooper Eckert",
-    url: "/",
-    siteName: "Cooper Eckert",
-    images: [{ url: "/assets/share.png", type: "image/png", width: 1200, height: 630, alt: "The JC logo beside the name Cooper Eckert" }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Cooper Eckert",
-    images: ["/assets/share.png"],
-  },
   robots: { index: true, follow: true },
 };
 
-/* Security: a fixed constant. No request data or user input reaches it, and "<" is escaped so it
-   can never close the script tag. */
-const personJsonLd = JSON.stringify({
-  "@context": "https://schema.org",
+const siteJsonLd = {
   "@graph": [
     {
       "@type": "WebSite",
-      "@id": "https://jcooperkai.com/#website",
-      url: "https://jcooperkai.com/",
-      name: "Cooper Eckert",
+      "@id": WEBSITE_ID,
+      url: `${ORIGIN}/`,
+      name: NAME,
+      alternateName: ["jcooperkai", "jcooperkai.com"],
       description: DESCRIPTION,
       inLanguage: "en-US",
-      publisher: { "@id": "https://jcooperkai.com/#person" },
-    },
-    {
-      "@type": "ProfilePage",
-      "@id": "https://jcooperkai.com/#profile",
-      url: "https://jcooperkai.com/",
-      name: "Cooper Eckert",
-      isPartOf: { "@id": "https://jcooperkai.com/#website" },
-      dateModified: "2026-12-21",
-      mainEntity: { "@id": "https://jcooperkai.com/#person" },
-      primaryImageOfPage: "https://jcooperkai.com/assets/share.png",
+      publisher: { "@id": PERSON_ID },
     },
     {
       "@type": "Person",
-      "@id": "https://jcooperkai.com/#person",
-      name: "Cooper Eckert",
-      alternateName: ["Cooper", "jcooperkai", "Cooper E."],
+      "@id": PERSON_ID,
+      name: NAME,
+      alternateName: ["Cooper", "jcooperkai"],
       description: DESCRIPTION,
       jobTitle: "Software Engineer",
       hasOccupation: { "@type": "Occupation", name: "Software Engineer" },
@@ -97,7 +70,7 @@ const personJsonLd = JSON.stringify({
       sameAs: ["https://github.com/jcooperkai-sys", "https://x.com/jcooperkai", "https://orcid.org/0009-0001-5157-6718"],
     },
   ],
-}).replace(/</g, "\\u003c");
+};
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -114,7 +87,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: personJsonLd }} />
+        <JsonLd data={siteJsonLd} />
         {children}
       </body>
     </html>

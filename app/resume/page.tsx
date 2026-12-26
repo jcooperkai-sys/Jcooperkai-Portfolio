@@ -1,16 +1,20 @@
-import type { Metadata } from "next";
+import { PageJsonLd, pageMetadata } from "../seo";
 import { Site } from "../site";
 
-export const metadata: Metadata = { title: "Resume, Cooper Eckert", alternates: { canonical: "/resume" } };
+export const metadata = pageMetadata({
+  title: "Resume, Cooper Eckert, Software Engineer",
+  description: "Resume of Cooper Eckert, software engineer at Hyperlapse in Florida, USA: experience, machine learning and systems projects, and technical skills.",
+  path: "/resume",
+});
 
 const experience = [
   {
     company: "Hyperlapse",
-    role: "Head of Product & Engineering",
+    role: "Software Engineer",
     when: "Current",
     where: "hyperlapse.com",
     points: [
-      "Lead product and engineering for a stock-footage marketplace: the site, the backend and operations in one repository.",
+      "Build and run a stock-footage marketplace: the site, the backend and operations in one repository.",
       "Built the seller upload flow, catalog search, credits, payouts ledger and the legal and release steps contributors go through.",
       "Run a pull-request-only release process where a change ships only after tests, security checks and an independent review pass.",
       "Keep every rate limit and abuse control in one central policy module, with backups, alerts and a rehearsed staging-to-production cutover.",
@@ -42,6 +46,7 @@ const skills = [
 export default function Resume() {
   return (
     <Site>
+      <PageJsonLd name="Resume, Cooper Eckert" path="/resume" />
       <div className="resume-bar">
         <h1>Resume</h1>
         <p><a href="/assets/Cooper-Eckert-Resume.pdf" download>Download PDF</a></p>
@@ -60,9 +65,8 @@ export default function Resume() {
         <section>
           <h2>Summary</h2>
           <p>
-            Agentic engineer who goes by Cooper. Working with AI since 2022. I direct coding agents to build and run
-            production software, and I build machine learning systems from scratch: vision models, driving planners,
-            an operating system and a database engine.
+            Software engineer at Hyperlapse. Working with AI since 2022. I build and run production software, and I
+            build systems from scratch: vision models, driving planners, an operating system and a database engine.
           </p>
         </section>
 

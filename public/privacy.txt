@@ -1,7 +1,7 @@
 PRIVACY AND LOCAL FILES, jcooperkai.com
 =======================================
 
-Last updated: September 30, 2026
+Last updated: December 26, 2026
 
 This site has no accounts, forms, chat, comments, analytics, advertising
 trackers, cookies or visitor counter. It does not use localStorage,
@@ -9,15 +9,13 @@ sessionStorage or any other browser storage.
 
 WHAT THE PAGE LOADS
 
-Every file the page loads (fonts, icons, badges, images, scripts) is served
+Every file the page loads (icons, images, styles, scripts) is served
 from jcooperkai.com itself. The page makes no requests to any third party.
-The GitHub activity chart is fetched by this site's own server from my public
-GitHub profile, so your browser never contacts GitHub to show it.
 
 LOCAL FILES
 
-Nothing is uploaded to this site and it accepts no files. Images in the
-gallery are opened from this site's own copies.
+Nothing is uploaded to this site and it accepts no files. Papers and their
+page images are opened from this site's own copies.
 
 HOSTING
 
@@ -29,8 +27,8 @@ and sell nothing.
 
 LINKS AND EMAIL
 
-Links to GitHub and X follow those sites' own privacy policies. The
-email link opens your mail app, and the message is then handled by your email
+Links to other sites (GitHub, X, ORCID, Zenodo, alphaXiv, Hyperlapse) follow
+their own privacy policies. The email link opens your mail app, and the message is then handled by your email
 provider and mine.
 
 CONTACT

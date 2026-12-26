@@ -40,7 +40,7 @@ test("server-renders the portfolio", async () => {
   assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
 
   const html = await response.text();
-  assert.match(html, /<title>Cooper Eckert<\/title>/);
+  assert.match(html, /<title>Cooper Eckert, Software Engineer<\/title>/);
   assert.match(html, /Hi, I(?:'|&#x27;|&#39;)m Cooper Eckert\./);
   assert.match(html, /don(?:'|&#x27;|&#39;)t take that literally/);
   assert.match(html, /astronomy, computer science, software engineering, machine learning and biology\./);
@@ -80,7 +80,7 @@ test("server-renders the portfolio", async () => {
   assert.equal(person.jobTitle, "Software Engineer");
   assert.deepEqual(person.worksFor.map((org) => org.name), ["Hyperlapse"]);
   assert.equal(person.address.addressRegion, "FL");
-  assert.ok(ld["@graph"].some((node) => node["@type"] === "ProfilePage"));
+  assert.match(html, /"@type":"ProfilePage"/);
   assert.doesNotMatch(html, /Buddy|VISITOR COUNTER|AI Lab|Research Papers|\/api\/visits|\/api\/buddy/i);
   assert.doesNotMatch(html, /\[(?:YOUR|PLACE|ADD|REPLACE)\b/i);
   assert.doesNotMatch(html, /—/);
@@ -133,6 +133,49 @@ test("the blog lists only approved papers in date order with full pages and arch
   assert.equal((await render("http://localhost/blog/astronomy")).status, 404);
 });
 
+test("every sitemap URL is live, canonical to itself and described on its own terms", async () => {
+  const sitemap = await render("https://jcooperkai.com/sitemap.xml");
+  assert.equal(sitemap.status, 200);
+  assert.match(sitemap.headers.get("content-type") ?? "", /xml/);
+  const locs = [...(await sitemap.text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  const blog = await (await render("https://jcooperkai.com/blog")).text();
+  const listed = [...blog.matchAll(/href="(\/blog\/[^"]+)"/g)].map((m) => `https://jcooperkai.com${m[1]}`);
+  assert.ok(listed.length > 0);
+  assert.deepEqual(locs.filter((loc) => loc.includes("/blog/")), listed);
+  for (const path of ["/", "/resume", "/blog"]) assert.ok(locs.includes(`https://jcooperkai.com${path}`), path);
+  const titles = new Set();
+  const descriptions = new Set();
+  for (const loc of locs) {
+    const response = await render(loc);
+    assert.equal(response.status, 200, loc);
+    const html = await response.text();
+    const pick = (pattern) => {
+      const found = [...html.matchAll(pattern)].map((m) => m[1]);
+      assert.equal(found.length, 1, `${loc}: ${pattern}`);
+      return found[0];
+    };
+    assert.equal(new URL(pick(/<link rel="canonical" href="([^"]+)"/g)).href, loc);
+    assert.equal(new URL(pick(/<meta property="og:url" content="([^"]+)"/g)).href, loc);
+    pick(/<meta property="og:image" content="([^"]+)"/g);
+    pick(/<meta name="twitter:image" content="([^"]+)"/g);
+    titles.add(pick(/<title>([^<]+)<\/title>/g));
+    descriptions.add(pick(/<meta name="description" content="([^"]+)"/g));
+    const nodes = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)]
+      .slice(1)
+      .flatMap(([, json]) => { const data = JSON.parse(json); return data["@graph"] ?? [data]; });
+    assert.ok(nodes.some((node) => node.url === loc), `${loc}: no JSON-LD of its own`);
+    assert.doesNotMatch(html, /agentic engineer|head of product|San Diego/i, loc);
+  }
+  assert.equal(titles.size, locs.length);
+  assert.equal(descriptions.size, locs.length);
+});
+
+test("www redirects permanently to the bare domain", async () => {
+  const response = await render("https://www.jcooperkai.com/blog/phaethon?a=1");
+  assert.equal(response.status, 301);
+  assert.equal(response.headers.get("location"), "https://jcooperkai.com/blog/phaethon?a=1");
+});
+
 test("there is no projects page", async () => {
   for (const path of ["/projects", "/projects/hisokaos"]) {
     const response = await render(`http://localhost${path}`);
@@ -141,12 +184,13 @@ test("there is no projects page", async () => {
 });
 
 test("all authored local assets and downloadable files exist", async () => {
-  const [page, css] = await Promise.all([
+  const [page, seo, css] = await Promise.all([
     readFile(new URL("../app/layout.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../app/seo.tsx", import.meta.url), "utf8"),
     readFile(new URL("../app/globals.css", import.meta.url), "utf8"),
   ]);
   const references = new Set(
-    [...`${page}\n${css}`.matchAll(/["'(](\/(?:assets|downloads)\/[^"'()]+)["')]/g)].map(
+    [...`${page}\n${seo}\n${css}`.matchAll(/["'(](\/(?:assets|downloads)\/[^"'()]+)["')]/g)].map(
       (match) => match[1],
     ),
   );
@@ -604,7 +648,7 @@ test("files from earlier versions of the site are kept out of search indexes", a
   assert.equal(mirror.headers.get("x-robots-tag"), "noindex, noarchive, noimageindex", "the workers.dev mirror must not compete with the real domain");
 
   const headers = await readFile(new URL("../public/_headers", import.meta.url), "utf8");
-  for (const path of ["/downloads/*", "/papers/*", "/assets/buttons/*", "/assets/profile/*"]) {
+  for (const path of ["/downloads/*", "/papers/*", "/assets/buttons/*", "/assets/profile/*", "/assets/gallery/*", "/assets/projects/*"]) {
     assert.match(headers, new RegExp(`^${path.replace(/[/*]/g, "\\$&")}\\n  X-Robots-Tag: noindex`, "m"), path);
   }
 });
