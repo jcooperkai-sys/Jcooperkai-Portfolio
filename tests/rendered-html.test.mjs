@@ -107,6 +107,10 @@ test("the blog lists only approved papers in date order with full pages and arch
     assert.ok(html.includes('href="/astronomy/' + slug + '.pdf"'));
     assert.ok(html.includes('href="https://zenodo.org/records/' + zenodo + '"'));
     assert.ok(html.includes('href="https://www.alphaxiv.org/abs/' + alpha + '"'));
+    const transcript = html.split('<details class="transcript">')[1].split("</details>")[0];
+    assert.equal((transcript.match(/<section>/g) ?? []).length, pages);
+    assert.match(transcript, /<h3>ABSTRACT<\/h3>/);
+    assert.match(transcript, /Figure 1\./);
     assert.equal((html.match(/<img /g) ?? []).length, pages);
     for (let i = 1; i <= pages; i++) {
       const path = slug + "/" + i + ".webp";

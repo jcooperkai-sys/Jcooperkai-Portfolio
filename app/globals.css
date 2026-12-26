@@ -119,3 +119,8 @@ h1 { font-size: 28px; line-height: 1.25; font-weight: 600; letter-spacing: -0.01
   .pinned-grid { grid-template-columns: 1fr; grid-auto-rows: auto; gap: 10px; }
   .pinned-grid a { padding: 14px 16px 16px; gap: 5px; }
 }
+
+.prose .transcript { margin-top: 0; overflow-wrap: anywhere; }
+.transcript summary { cursor: pointer; padding-block: 9px; }
+.transcript h3 { font-size: 17px; }
+.transcript p { margin-top: 1em; }
