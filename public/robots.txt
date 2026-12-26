@@ -46,8 +46,6 @@ Allow: /
 
 Sitemap: https://jcooperkai.com/sitemap.xml
 
-# Structured description of this site for language models and AI assistants.
-# llms.txt is the summary; llms-full.txt carries every figure and the caveats that belong with it.
-# https://llmstxt.org/
-LLM-Content: https://jcooperkai.com/llms.txt
-LLM-Full-Content: https://jcooperkai.com/llms-full.txt
+# For language models and AI assistants (https://llmstxt.org/):
+# summary: https://jcooperkai.com/llms.txt
+# full text: https://jcooperkai.com/llms-full.txt

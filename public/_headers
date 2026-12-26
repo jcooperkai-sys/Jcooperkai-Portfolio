@@ -18,6 +18,12 @@
 /assets/profile/*
   X-Robots-Tag: noindex, noarchive, noimageindex
 
+/assets/gallery/*
+  X-Robots-Tag: noindex, noarchive, noimageindex
+
+/assets/projects/*
+  X-Robots-Tag: noindex, noarchive, noimageindex
+
 /assets/fire-strip.png
   X-Robots-Tag: noindex, noarchive, noimageindex
 
@@ -87,3 +93,19 @@
 
 /.well-known/security.txt
   Content-Type: text/plain; charset=utf-8
+
+# The page about each PDF is the one search engines should show.
+/assets/Cooper-Eckert-Resume.pdf
+  Link: <https://jcooperkai.com/resume>; rel="canonical"
+
+/astronomy/superintelligence.pdf
+  Link: <https://jcooperkai.com/blog/superintelligence>; rel="canonical"
+
+/astronomy/lmc-smbh-limits.pdf
+  Link: <https://jcooperkai.com/blog/lmc-smbh-limits>; rel="canonical"
+
+/astronomy/weak-gravity.pdf
+  Link: <https://jcooperkai.com/blog/weak-gravity>; rel="canonical"
+
+/astronomy/phaethon.pdf
+  Link: <https://jcooperkai.com/blog/phaethon>; rel="canonical"

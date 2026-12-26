@@ -1,9 +1,24 @@
 import { papers } from "./blog/papers";
+import { DESCRIPTION, JsonLd, NAME, ORIGIN, pageMetadata, PERSON_ID, WEBSITE_ID } from "./seo";
 import { Site } from "./site";
+
+export const metadata = pageMetadata({ title: `${NAME}, Software Engineer`, description: `${DESCRIPTION} Read the blog for papers on astronomy.`, path: "/" });
+
+const profileJsonLd = {
+  "@type": "ProfilePage",
+  "@id": `${ORIGIN}/#profile`,
+  url: `${ORIGIN}/`,
+  name: NAME,
+  isPartOf: { "@id": WEBSITE_ID },
+  dateModified: "2026-12-26",
+  mainEntity: { "@id": PERSON_ID },
+  primaryImageOfPage: `${ORIGIN}/assets/share.png`,
+};
 
 export default function Home() {
   return (
     <Site>
+      <JsonLd data={profileJsonLd} />
       <div className="prose home">
         <h1>Hi, I&apos;m Cooper Eckert.</h1>
         <p>

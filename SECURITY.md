@@ -33,7 +33,7 @@ Response headers are defined in this repo, so a redeploy cannot silently drop th
   cross-origin isolation headers).
 - Static assets: `public/_headers`.
 - The CSP allows `'unsafe-inline'` for scripts and styles because the current React render needs it. The
-  one inline script is a fixed JSON-LD block (`app/layout.tsx`) that contains no request data and is not
+  inline JSON-LD blocks are fixed (`app/seo.tsx`) contain no request data and are not
   executed.
 
 ## Cloudflare account settings (not in the repo)

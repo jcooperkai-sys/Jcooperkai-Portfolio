@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { JsonLd, ORIGIN, pageMetadata, PERSON_ID, WEBSITE_ID } from "../../seo";
 import { Site } from "../../site";
 import transcripts from "../transcripts.json";
 import { paperDate, papers } from "../papers";
@@ -12,16 +13,53 @@ async function getPaper({ params }: Props) {
 }
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
-  const { title, slug } = await getPaper(props);
-  const url = `/blog/${slug}`;
-  return { title, alternates: { canonical: url }, openGraph: { title, url }, twitter: { title } };
+  const { title, slug, description, date } = await getPaper(props);
+  return {
+    ...pageMetadata({ title, description, path: `/blog/${slug}`, published: date }),
+    other: {
+      citation_title: title,
+      citation_author: "Jeffery Eckert",
+      citation_publication_date: date.replaceAll("-", "/"),
+      citation_pdf_url: `${ORIGIN}/astronomy/${slug}.pdf`,
+    },
+  };
 }
 
 export default async function Paper(props: Props) {
-  const { slug, title, date, pages, zenodo, alphaXiv } = await getPaper(props);
+  const { slug, title, description, date, updated, pages, zenodo, alphaXiv } = await getPaper(props);
   const pdf = `/astronomy/${slug}.pdf`;
+  const url = `${ORIGIN}/blog/${slug}`;
+  const articleJsonLd = {
+    "@graph": [
+      {
+        "@type": "ScholarlyArticle",
+        "@id": `${url}#article`,
+        url,
+        mainEntityOfPage: url,
+        headline: title,
+        description,
+        image: `${ORIGIN}/astronomy/${slug}/1.webp`,
+        datePublished: date,
+        dateModified: updated,
+        inLanguage: "en-US",
+        author: { "@type": "Person", "@id": PERSON_ID, name: "Cooper Eckert", url: `${ORIGIN}/` },
+        isPartOf: { "@id": WEBSITE_ID },
+        encoding: { "@type": "MediaObject", contentUrl: ORIGIN + pdf, encodingFormat: "application/pdf" },
+        sameAs: [`https://zenodo.org/records/${zenodo}`, `https://www.alphaxiv.org/abs/${alphaXiv}`],
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${ORIGIN}/` },
+          { "@type": "ListItem", position: 2, name: "Blog", item: `${ORIGIN}/blog` },
+          { "@type": "ListItem", position: 3, name: title, item: url },
+        ],
+      },
+    ],
+  };
   return (
     <Site>
+      <JsonLd data={articleJsonLd} />
       <article className="prose">
         <h1>{title}</h1>
         <p className="meta"><time dateTime={date}>{paperDate.format(new Date(date))}</time></p>
