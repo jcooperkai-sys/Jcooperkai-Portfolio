@@ -88,3 +88,43 @@ h1 { font-size: 28px; line-height: 1.25; font-weight: 600; letter-spacing: -0.01
   .paper-line { flex-direction: row; gap: 16px; }
   .paper-skills > div { grid-template-columns: 130px minmax(0, 1fr); gap: 12px; }
 }
+
+.paper-links { display: flex; flex-wrap: wrap; gap: 0 24px; margin-top: 8px; color: var(--link); }
+.paper-links a { display: inline-flex; align-items: center; min-height: 44px; }
+.paper-pages { display: grid; gap: 16px; margin-top: 12px; }
+.paper-pages img { display: block; width: 100%; border: 1px solid var(--line); }
+
+.pinned { margin-top: 44px; }
+.pinned-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.pinned-heading h2 { font-size: 20px; font-weight: 600; }
+.pinned-heading a { display: inline-flex; align-items: center; min-height: 44px; font-size: 16px; }
+.pinned-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 14px; }
+.pinned-grid a {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100%;
+  padding: 18px 20px 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  line-height: 1.4;
+  font-weight: 500;
+  text-decoration: none;
+  text-wrap: balance;
+}
+.pinned-grid .meta { font-size: 14px; font-weight: 400; }
+.pinned-grid a:hover, .pinned-grid a:focus-visible { color: var(--link); border-color: currentColor; }
+@media (max-width: 560px) {
+  .pinned { margin-top: 32px; }
+  .pinned-grid { grid-template-columns: 1fr; grid-auto-rows: auto; gap: 10px; }
+  .pinned-grid a { padding: 14px 16px 16px; gap: 5px; }
+}
+
+.prose .transcript { margin-top: 0; overflow-wrap: anywhere; }
+.transcript summary { cursor: pointer; padding-block: 9px; }
+.transcript h3 { font-size: 17px; }
+.transcript p { margin-top: 1em; }
+.table-scroll { overflow-x: auto; margin-block: 20px; }
+.table-scroll table { border-collapse: collapse; font-size: 15px; text-align: left; overflow-wrap: normal; }
+.table-scroll caption { text-align: left; font-weight: 600; }
+.table-scroll th, .table-scroll td { padding: 10px; min-width: 9em; border-bottom: 1px solid var(--line); }

@@ -58,7 +58,12 @@ test("server-renders the portfolio", async () => {
   assert.match(html, /href="\/security-policy"/);
   assert.match(html, />jcooperkai@gmail\.com</);
   assert.match(html, /© 2026 Cooper Eckert/);
-  // The landing page carries no project list; projects live on /projects.
+  const pinned = html.split('<section class="pinned"')[1].split("</section>")[0];
+  assert.ok(html.indexOf("Hyperlapse</a>") < html.indexOf('class="pinned"'));
+  assert.match(pinned, /href="\/blog">See more<\/a>/);
+  assert.equal((pinned.match(/>Astronomy</g) ?? []).length, 4);
+  assert.deepEqual([...pinned.matchAll(/href="\/blog\/([^"]+)"/g)].map(m => m[1]),
+    ["superintelligence", "lmc-smbh-limits", "weak-gravity", "phaethon"]);
   assert.doesNotMatch(html, /GGUF Token Decoder|HisokaOS|Drone Racing/);
   assert.doesNotMatch(html, /\/api\/github|Ask AI|class="sky|href="\/projects"/);
   assert.doesNotMatch(html, /webbify|Wingwall|Sentinel|San Diego/i);
@@ -81,12 +86,51 @@ test("server-renders the portfolio", async () => {
   assert.doesNotMatch(html, /—/);
 });
 
-test("the blog page says it is empty", async () => {
+test("the blog lists only approved papers in date order with full pages and archive links", async () => {
+  const papers = [
+    ["superintelligence", "21", 8, "25488559", "2612.extraterrestrial-superintelligence-thermodynamic-latency"],
+    ["lmc-smbh-limits", "19", 5, "25416360", "2612.gaia-dynamical-accretion-lmc-black-hole"],
+    ["weak-gravity", "13", 5, "25219862", "2612.gaia-wide-binaries-newtonian-gravity"],
+    ["phaethon", "13", 3, "25219892", "2612.extreme-emission-line-galaxy-phaethon"],
+  ];
   const response = await render("http://localhost/blog");
   assert.equal(response.status, 200);
-  const html = await response.text();
-  assert.match(html, /<title>Blog, Cooper Eckert<\/title>/);
-  assert.match(html, />Nothing here yet\.</);
+  const list = (await response.text()).split("<main")[1].split("</main>")[0];
+  assert.deepEqual([...list.matchAll(/href="([^"]+)"/g)].map(m => m[1]), papers.map(([slug]) => "/blog/" + slug));
+  const assets = new URL("../public/astronomy/", import.meta.url);
+  assert.deepEqual((await readdir(assets)).sort(), papers.flatMap(([slug]) => [slug, slug + ".pdf"]).sort());
+  for (const [slug, day, pages, zenodo, alpha] of papers) {
+    const page = await render("http://localhost/blog/" + slug);
+    assert.equal(page.status, 200);
+    const html = (await page.text()).split("<article")[1].split("</article>")[0];
+    assert.match(html, new RegExp('datetime="2026-12-' + day + '"', 'i'));
+    assert.ok(html.includes('href="/astronomy/' + slug + '.pdf"'));
+    assert.ok(html.includes('href="https://zenodo.org/records/' + zenodo + '"'));
+    assert.ok(html.includes('href="https://www.alphaxiv.org/abs/' + alpha + '"'));
+    const transcript = html.split('<details class="transcript">')[1].split("</details>")[0];
+    assert.equal((transcript.match(/role="doc-pagebreak"/g) ?? []).length, pages);
+    assert.match(transcript, /<h2>ABSTRACT<\/h2>/);
+    if (slug === "superintelligence") {
+      assert.ok(transcript.includes("D × (2R(T) / c)"));
+      assert.match(transcript, /<h3>2\.1\. Gemini/);
+      assert.match(transcript, /aria-label="Page 3">Page (?:<!-- -->)?3<\/p>(?:(?!<h2>)[\s\S])*?<h3>2\.2\. GPT/);
+      for (const prior of ["Fid.) N(0, 3²)", "Opt.) N(1.5, 2²)", "Pes.) N(−2, 2²)"]) {
+        assert.ok(transcript.includes(prior + "</th>"));
+      }
+    }
+    if (slug === "lmc-smbh-limits") {
+      assert.match(transcript, /<th scope="row">Gaia EDR3 Center<\/th><td>81.28, −69.78<\/td>/);
+      assert.equal((transcript.match(/scope="row"/g) ?? []).length, 6);
+    }
+    assert.match(transcript, /Figure 1\./);
+    assert.equal((html.match(/<img /g) ?? []).length, pages);
+    for (let i = 1; i <= pages; i++) {
+      const path = slug + "/" + i + ".webp";
+      assert.ok(html.includes('src="/astronomy/' + path + '"'));
+      await access(new URL(path, assets));
+    }
+  }
+  assert.equal((await render("http://localhost/blog/astronomy")).status, 404);
 });
 
 test("there is no projects page", async () => {
