@@ -138,7 +138,11 @@ test("every sitemap URL is live, canonical to itself and described on its own te
   assert.equal(sitemap.status, 200);
   assert.match(sitemap.headers.get("content-type") ?? "", /xml/);
   const locs = [...(await sitemap.text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  assert.equal(locs.length, 9);
+  const blog = await (await render("https://jcooperkai.com/blog")).text();
+  const listed = [...blog.matchAll(/href="(\/blog\/[^"]+)"/g)].map((m) => `https://jcooperkai.com${m[1]}`);
+  assert.ok(listed.length > 0);
+  assert.deepEqual(locs.filter((loc) => loc.includes("/blog/")), listed);
+  for (const path of ["/", "/resume", "/blog"]) assert.ok(locs.includes(`https://jcooperkai.com${path}`), path);
   const titles = new Set();
   const descriptions = new Set();
   for (const loc of locs) {

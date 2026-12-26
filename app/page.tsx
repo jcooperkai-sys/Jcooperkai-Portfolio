@@ -12,7 +12,7 @@ const profileJsonLd = {
   isPartOf: { "@id": WEBSITE_ID },
   dateModified: "2026-12-26",
   mainEntity: { "@id": PERSON_ID },
-  primaryImageOfPage: `${ORIGIN}/assets/share.png`,
+  primaryImageOfPage: { "@type": "ImageObject", contentUrl: `${ORIGIN}/assets/share.png`, width: 1200, height: 630 },
 };
 
 export default function Home() {

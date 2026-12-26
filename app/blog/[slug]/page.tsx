@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { JsonLd, ORIGIN, pageMetadata, PERSON_ID, WEBSITE_ID } from "../../seo";
 import { Site } from "../../site";
 import transcripts from "../transcripts.json";
-import { paperDate, papers } from "../papers";
+import { fullTitle, paperDate, papers } from "../papers";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -13,11 +13,12 @@ async function getPaper({ params }: Props) {
 }
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
-  const { title, slug, description, date } = await getPaper(props);
+  const paper = await getPaper(props);
+  const { title, slug, description, date } = paper;
   return {
     ...pageMetadata({ title, description, path: `/blog/${slug}`, published: date }),
     other: {
-      citation_title: title,
+      citation_title: fullTitle(paper),
       citation_author: "Jeffery Eckert",
       citation_publication_date: date.replaceAll("-", "/"),
       citation_pdf_url: `${ORIGIN}/astronomy/${slug}.pdf`,
@@ -26,7 +27,8 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 }
 
 export default async function Paper(props: Props) {
-  const { slug, title, description, date, updated, pages, zenodo, alphaXiv } = await getPaper(props);
+  const paper = await getPaper(props);
+  const { slug, title, description, date, updated, pages, zenodo, alphaXiv } = paper;
   const pdf = `/astronomy/${slug}.pdf`;
   const url = `${ORIGIN}/blog/${slug}`;
   const articleJsonLd = {
@@ -36,7 +38,7 @@ export default async function Paper(props: Props) {
         "@id": `${url}#article`,
         url,
         mainEntityOfPage: url,
-        headline: title,
+        headline: fullTitle(paper),
         description,
         image: `${ORIGIN}/astronomy/${slug}/1.webp`,
         datePublished: date,

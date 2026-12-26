@@ -1,7 +1,8 @@
 # Deploying jcooperkai.com
 
-The site is live on Cloudflare as the worker `www`, on `jcooperkai.com`. `www.jcooperkai.com` redirects
-to it. The `workers.dev` address serves the same worker with `noindex`. It needs no secrets or KV store.
+The site is live on Cloudflare as the worker `www`, on `jcooperkai.com`. Pages on `www.jcooperkai.com`
+redirect to it. Static files still answer on `www`, because Cloudflare serves them before the worker runs;
+the PDFs carry a canonical header that names their page on the bare domain. The `workers.dev` address serves the same worker with `noindex`. It needs no secrets or KV store.
 
 Every change goes through a pull request. After merging to `main`:
 

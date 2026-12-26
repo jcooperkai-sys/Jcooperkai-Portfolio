@@ -4,6 +4,7 @@ export const papers = [
     pinnedTitle: "Models of extraterrestrial superintelligence",
     field: "Astronomy",
     title: "Comparative Multi-Agent Theoretical Synthesis on Extraterrestrial Superintelligence",
+    subtitle: "Thermodynamic–Latency Tradeoffs, Observational Null Bounds, and Epistemic Convergence Across Gemini 4 Neon, GPT 6.3 Astra, and Claude Opus 5.5",
     date: "2026-12-21",
     updated: "2026-12-26",
     description: "A comparison of how three frontier AI models, given the same open-ended prompt, theorize about extraterrestrial superintelligence and test the ideas against data.",
@@ -30,7 +31,7 @@ export const papers = [
     title: "Wide Binary Stars in Gaia DR4 Follow Newtonian Gravity Down to About a Tenth of the MOND Acceleration Scale",
     date: "2026-12-13",
     updated: "2026-12-26",
-    description: "A test of Newtonian gravity against MOND using the relative motions of 15,083 wide binary stars in Gaia Data Release 4.",
+    description: "A test of Newtonian gravity against MOND using the relative motions of 15,083 wide binary pairs in Gaia Data Release 4.",
     pages: 5,
     zenodo: "25219862",
     alphaXiv: "2612.gaia-wide-binaries-newtonian-gravity",
@@ -50,3 +51,7 @@ export const papers = [
 ];
 
 export const paperDate = new Intl.DateTimeFormat("en-US", { dateStyle: "long", timeZone: "UTC" });
+
+export function fullTitle({ title, subtitle }: { title: string; subtitle?: string }) {
+  return subtitle ? `${title}: ${subtitle}` : title;
+}
