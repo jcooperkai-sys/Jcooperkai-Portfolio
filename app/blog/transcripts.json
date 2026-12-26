@@ -244,10 +244,10 @@
         "headers": [
           "Theory",
           "Viable (95%) %",
-          "ln Zemp",
-          "ln Bjoint (Fid.)",
-          "ln Bjoint (Opt.)",
-          "ln Bjoint (Pes.)",
+          "ln Zemp (Pure Data)",
+          "ln Bjoint (Fid.) N(0, 3²)",
+          "ln Bjoint (Opt.) N(1.5, 2²)",
+          "ln Bjoint (Pes.) N(−2, 2²)",
           "Med. Ntech (gal⁻¹)"
         ],
         "rows": [

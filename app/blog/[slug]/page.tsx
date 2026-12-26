@@ -34,8 +34,8 @@ export default async function Paper(props: Props) {
           <summary>Read as text</summary>
           <p className="meta">Extracted from the PDF. Some equations and tables may lose formatting.</p>
           {transcripts[slug as keyof typeof transcripts].map((blocks, index) => (
-            <section key={index}>
-              <h2>Page {index + 1}</h2>
+            <div key={index}>
+              <p className="meta" role="doc-pagebreak" aria-label={`Page ${index + 1}`}>Page {index + 1}</p>
               {blocks.map((text, i) => {
                 if (typeof text !== "string") {
                   return (
@@ -53,13 +53,13 @@ export default async function Paper(props: Props) {
                     </div>
                   );
                 }
-                if (/^\d+\.\d+\. /.test(text)) return <h4 key={i}>{text}</h4>;
+                if (/^\d+\.\d+\. /.test(text)) return <h3 key={i}>{text}</h3>;
                 if (/^(ABSTRACT|REFERENCES|ACKNOWLEDGMENTS|[0-9]+\. [A-Z]{3})/.test(text)) {
-                  return <h3 key={i}>{text}</h3>;
+                  return <h2 key={i}>{text}</h2>;
                 }
                 return <p key={i}>{text}</p>;
               })}
-            </section>
+            </div>
           ))}
         </details>
         <div className="paper-pages">

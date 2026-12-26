@@ -108,11 +108,15 @@ test("the blog lists only approved papers in date order with full pages and arch
     assert.ok(html.includes('href="https://zenodo.org/records/' + zenodo + '"'));
     assert.ok(html.includes('href="https://www.alphaxiv.org/abs/' + alpha + '"'));
     const transcript = html.split('<details class="transcript">')[1].split("</details>")[0];
-    assert.equal((transcript.match(/<section>/g) ?? []).length, pages);
-    assert.match(transcript, /<h3>ABSTRACT<\/h3>/);
+    assert.equal((transcript.match(/role="doc-pagebreak"/g) ?? []).length, pages);
+    assert.match(transcript, /<h2>ABSTRACT<\/h2>/);
     if (slug === "superintelligence") {
       assert.ok(transcript.includes("D × (2R(T) / c)"));
-      assert.match(transcript, /<h4>2\.1\. Gemini/);
+      assert.match(transcript, /<h3>2\.1\. Gemini/);
+      assert.match(transcript, /aria-label="Page 3">Page (?:<!-- -->)?3<\/p>(?:(?!<h2>)[\s\S])*?<h3>2\.2\. GPT/);
+      for (const prior of ["Fid.) N(0, 3²)", "Opt.) N(1.5, 2²)", "Pes.) N(−2, 2²)"]) {
+        assert.ok(transcript.includes(prior + "</th>"));
+      }
     }
     if (slug === "lmc-smbh-limits") {
       assert.match(transcript, /<th scope="row">Gaia EDR3 Center<\/th><td>81.28, −69.78<\/td>/);
